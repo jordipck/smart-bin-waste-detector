@@ -1,5 +1,18 @@
 # Bin-level waste detection for a guided-sorting station: YOLOv8 on TACO, FP32 vs Hailo-8L INT8
 
+## Trained weights
+
+The trained YOLOv8 weights from the Colab progress runs (`models.zip`, 134.6 MB) are attached to the
+[v0.1-progress release](https://github.com/jordipck/smart-bin-waste-detector/releases/tag/v0.1-progress).
+Download them with:
+
+```
+gh release download v0.1-progress -R jordipck/smart-bin-waste-detector -p models.zip
+```
+
+Validation results from those runs are in [`colab_results/`](colab_results/).
+
+
 A person shows an item to a top-down camera and the station says which bin to use. This repository trains
 and evaluates the detector (YOLOv8, 4 bin-level classes) and benchmarks it on a Raspberry Pi 5 + AI HAT+
 (Hailo-8L, 13 TOPS).
