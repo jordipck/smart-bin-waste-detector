@@ -1,0 +1,15 @@
+# Local x86 PC alternative to Colab (Python 3.10-3.12). After a successful install: pip freeze > requirements-x86.lock
+ultralytics==8.4.14
+torch==2.9.1            # install the build matching your CUDA version (pytorch.org) and record it
+torchvision==0.24.1
+onnx==1.20.1
+onnxslim==0.1.85
+onnxruntime==1.24.1
+albumentations==2.0.8
+numpy==2.2.6
+opencv-python-headless==4.13.0.92
+pandas==2.3.3
+matplotlib==3.10.8
+PyYAML==6.0.3
+Pillow==11.3.0
+pytest==8.4.2

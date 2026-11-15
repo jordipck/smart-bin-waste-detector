@@ -1,0 +1,7 @@
+# Raspberry Pi 5. Create the venv with --system-site-packages so it sees the apt packages
+# (hailo_platform from hailo-all, picamera2, numpy, OpenCV). Do NOT pip-install numpy or opencv here:
+# the HailoRT Python binding is built against the system numpy.
+#   sudo apt install python3-opencv python3-yaml python3-picamera2 python3-numpy
+#   python3 -m venv --system-site-packages ~/venv-bench && source ~/venv-bench/bin/activate
+onnxruntime==1.24.1
+psutil==7.2.2

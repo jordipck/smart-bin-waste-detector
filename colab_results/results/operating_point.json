@@ -1,0 +1,14 @@
+{
+ "run": "yolov8m_pre_s0",
+ "conf": 0.207,
+ "chosen_on": "val",
+ "rule": "best fine-tuned run by val mAP50; conf = argmax mean F1 on val",
+ "val_mAP50": 0.24432771215460877,
+ "candidates": {
+  "yolov8n_pre_s0": 0.22067653666782108,
+  "yolov8n_pre_s1": 0.2097672351451918,
+  "yolov8n_pre_s2": 0.22406635513010603,
+  "yolov8s_pre_s0": 0.23028368749154268,
+  "yolov8m_pre_s0": 0.24432771215460877
+ }
+}

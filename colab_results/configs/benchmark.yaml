@@ -1,0 +1,113 @@
+# Single source of truth. Every script reads this file; change values here, never inside a script.
+
+dataset:
+  root: data/taco4                 # built by tools/download_taco + tools/remap_labels (images/, labels/, manifest.json)
+  classes_file: configs/classes.yaml
+  splits_dir: splits               # committed image lists; never regenerate after confirming
+  station_dir: station_test        # optional own photos: station_test/images/*.jpg + station_test/labels/*.txt
+  taco:
+    annotations_url: https://raw.githubusercontent.com/pedropro/TACO/70479ad9adc3da971a8ae75ac97eb1026910eec7/data/annotations.json
+    annotations_sha256: 812c2e3f0d336b437f276597715de2abb08bb8a641599c45f593d233ec66457b
+    max_side: 1280                 # images are stored EXIF-normalised and downscaled to this (originals are ~3000 px)
+    jpeg_quality: 92
+    download_workers: 8
+  split:
+    fractions: {train: 0.70, val: 0.15, test: 0.15}
+    seed: 0
+
+# kind: trivial | coco_zeroshot | train.   deploy: true -> also gets ONNX (Pi 5 CPU) and Hailo INT8 rows.
+# Order = priority order for training (seed-0 pretrained first).
+runs:
+  baseline_trivial:   {kind: trivial, experiment: "1 trivial baseline"}
+  baseline_coco:      {kind: coco_zeroshot, arch: yolov8n, experiment: "2 simple baseline (COCO YOLOv8n, no fine-tuning)"}
+  yolov8n_pre_s0:     {kind: train, arch: yolov8n, init: coco,   seed: 0, deploy: true, experiment: "cmp1 pretrained; cmp3 size n"}
+  yolov8n_scratch_s0: {kind: train, arch: yolov8n, init: random, seed: 0, experiment: "cmp1 random init"}
+  yolov8n_pre_s1:     {kind: train, arch: yolov8n, init: coco,   seed: 1, experiment: "cmp1 pretrained"}
+  yolov8n_scratch_s1: {kind: train, arch: yolov8n, init: random, seed: 1, experiment: "cmp1 random init"}
+  yolov8n_pre_s2:     {kind: train, arch: yolov8n, init: coco,   seed: 2, experiment: "cmp1 pretrained"}
+  yolov8n_scratch_s2: {kind: train, arch: yolov8n, init: random, seed: 2, experiment: "cmp1 random init"}
+  yolov8s_pre_s0:     {kind: train, arch: yolov8s, init: coco,   seed: 0, deploy: true, experiment: "cmp3 size s"}
+  yolov8m_pre_s0:     {kind: train, arch: yolov8m, init: coco,   seed: 0, deploy: true, experiment: "cmp3 size m"}
+  # If time allows (cmp3 with 3 seeds), uncomment; until then the s and m rows are single-seed:
+  # yolov8s_pre_s1:   {kind: train, arch: yolov8s, init: coco, seed: 1, experiment: "cmp3 size s"}
+  # yolov8s_pre_s2:   {kind: train, arch: yolov8s, init: coco, seed: 2, experiment: "cmp3 size s"}
+  # yolov8m_pre_s1:   {kind: train, arch: yolov8m, init: coco, seed: 1, experiment: "cmp3 size m"}
+  # yolov8m_pre_s2:   {kind: train, arch: yolov8m, init: coco, seed: 2, experiment: "cmp3 size m"}
+
+train:                             # one recipe for every trained run; only arch / init / seed differ
+  imgsz: 640
+  epochs: 60                       # chosen to keep the largest run (yolov8m) under 2 h on a Colab T4; see README (estimate, not timed)
+  patience: 60                     # = epochs: early stopping off, so every run has the same epoch budget
+  batch: 16
+  optimizer: SGD                   # SGD + momentum, cosine schedule (as proposed)
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3
+  deterministic: true
+  workers: 2                       # free Colab has 2 CPU cores
+  cache: disk                      # review fix F4: .npy cache next to the images (deterministic, unlike "ram"); ~5 GB on /content, measured ~1.7x faster loading
+  timing_check:                    # review fix F9: printed after this many epochs; projected run time vs limit
+    after_epochs: 3
+    warn_hours: {yolov8n: 0.67, yolov8s: 1.0, yolov8m: 2.0}   # n > 40 s/epoch at 60 epochs -> lower epochs for ALL runs
+  device: 0
+  project: runs/train
+  augment:
+    # Lighting robustness (direct sunlight / darkness); reported in the README and report
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.6                     # Ultralytics default 0.4; widened for brightness
+    albumentations:
+      enabled: true
+      brightness_limit: 0.4
+      contrast_limit: 0.4
+      brightness_contrast_p: 0.5
+      gamma_limit: [50, 150]
+      gamma_p: 0.3
+      clahe_p: 0.1
+    # geometric augmentations (mosaic, flip, scale, translate) stay at Ultralytics defaults
+
+eval:                              # identical for every row
+  imgsz: 640
+  conf: 0.001                      # score threshold for mAP
+  iou_nms: 0.7
+  max_det: 300
+  bootstrap_rounds: 200            # image-level bootstrap for the mAP50 95% interval (0 = off)
+
+deploy:
+  conf: 0.25                       # placeholder until `python -m eval.select_operating_point` picks it on val
+  realtime_target_ms: 100
+
+latency:
+  warmup_runs: 50
+  timed_runs: 500
+  onnx_threads: 4
+
+hailo:
+  hw_arch: hailo8l
+  model_zoo_version: "2.18"        # not 5.x (Hailo-10H)
+  dfc_version: "3.33.1"
+  hailort_version: "4.23.0"
+  onnx_opset: 11
+  calib_images: 1024               # sampled from TRAIN only; capped at what exists
+  calib_seed: 0
+  work_dir: hailo/work
+
+camera:
+  source: picamera2                # picamera2 | usb
+  usb_index: 0
+  width: 1280
+  height: 720
+  duration_s: 300
+
+paths:
+  onnx_dir: models/onnx
+  hef_dir: models/hef
+  runs_dir: results/runs
+  results_dir: results
+
+plot:
+  navy: "#0B2F6E"
+  green: "#3A9442"

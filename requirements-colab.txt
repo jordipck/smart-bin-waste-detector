@@ -1,0 +1,8 @@
+# Google Colab (GPU runtime). Colab's preinstalled torch/torchvision/numpy/opencv/pandas/matplotlib are kept;
+# the notebook saves `pip freeze` to results/colab_pip_freeze.txt so the exact versions can be cited.
+ultralytics==8.4.14
+albumentations==2.0.8
+onnx==1.20.1
+onnxslim==0.1.85
+onnxruntime==1.24.1
+pytest

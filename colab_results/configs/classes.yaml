@@ -1,0 +1,88 @@
+# Bin-level classes for the guided-sorting station. This is the ONLY place class names and the
+# TACO -> bin mapping live. Order = class index in the YOLO label files.
+names:
+  0: Recycle
+  1: Waste-to-Energy (RDF)
+  2: General
+  3: Refused          # food waste and hazardous / e-waste: no lid opens
+
+# TACO category (exact name in data/annotations.json) -> bin class.
+# PROPOSED mapping. `python -m tools.remap_labels` prints the per-class counts without writing anything;
+# it only writes label files (`--write`) once confirmed is true.
+# After you confirm, do not edit this block or splits/ without deciding to restart every run.
+remap:
+  confirmed: true
+  mapping:
+    Recycle:
+      - Clear plastic bottle     # small bottles (<=250 ml) cannot be told apart in TACO, so all bottles go here
+      - Glass bottle
+      - Other plastic bottle
+      - Drink can
+      - Food Can                 # spelled "Food Can" in the TACO file ("Food can" in the proposal)
+      - Pop tab
+      - Glass jar
+      - Normal paper
+      - Magazine paper
+      - Corrugated carton        # dry cardboard
+      - Scrap metal              # review F3: was dropped (20 boxes)
+      - Glass cup                # review F3: was dropped (6)
+      - Toilet tube              # review F3: was dropped (5); paper tube
+    Waste-to-Energy (RDF):
+      - Disposable plastic cup
+      - Paper cup
+      - Other plastic cup
+      - Drink carton
+      - Egg carton
+      - Meal carton
+      - Other carton
+      - Pizza box
+      - Plastic utensils
+      - Plastic straw
+      - Paper straw
+      - Crisp packet
+      - Other plastic wrapper
+      - Single-use carrier bag
+      - Plastic lid
+      - Metal lid                # FLAG (owner, 14 Nov): metal does not burn; kept in WtE on purpose, noted in the report
+      - Plastic bottle cap
+      - Metal bottle cap         # FLAG (owner, 14 Nov): as Metal lid; kept in WtE, noted in the report
+      - Plastic film
+      - Six pack rings
+      - Paper bag
+      - Polypropylene bag        # review F3: was dropped (3)
+      - Plastified paper bag     # review F3: 0 boxes in TACO; listed so no category is dropped
+    General:
+      - Tissues
+      - Cigarette
+      - Styrofoam piece
+      - Disposable food container
+      - Foam food container
+      - Foam cup
+      - Plastic glooves          # spelled this way in TACO
+      - Garbage bag
+      - Rope & strings
+      - Squeezable tube
+      - Wrapping paper
+      - Unlabeled litter
+      - Other plastic
+      - Aluminium foil           # review F3: was dropped (62); usually food-soiled
+      - Spread tub               # review F3: was dropped (9)
+      - Tupperware               # review F3: was dropped (4)
+      - Other plastic container  # review F3: was dropped (6)
+      - Shoe                     # review F3: was dropped (7)
+    Refused:
+      - Food waste
+      - Battery
+      - Broken glass
+      - Aluminium blister pack
+      - Carded blister pack
+      - Aerosol                  # review F3: was dropped (10); pressurised can = hazardous
+  # Review F3: all 60 TACO categories are mapped. Dropped objects stay visible in the
+  # photos without a box, so the detector is trained to call them background. Still open (owner decides):
+  # Metal bottle cap (80) and Metal lid (10) stay in Waste-to-Energy (owner decision 14 Nov 2026), flagged in the report.
+
+# Simple baseline: COCO-pretrained YOLOv8n without fine-tuning. COCO class -> bin class; all others dropped.
+coco_zero_shot:
+  Recycle: [bottle, wine glass]
+  Waste-to-Energy (RDF): [cup, fork, knife, spoon]
+  Refused: [cell phone]

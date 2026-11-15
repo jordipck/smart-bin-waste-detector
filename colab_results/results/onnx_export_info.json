@@ -1,0 +1,62 @@
+{
+  "yolov8n_pre_s0": {
+    "onnx": "/content/wastebin-hailo-bench/models/onnx/yolov8n_pre_s0.onnx",
+    "ultralytics": "8.4.14",
+    "opset": 11,
+    "inputs": {
+      "images": [
+        1,
+        3,
+        640,
+        640
+      ]
+    },
+    "outputs": {
+      "output0": [
+        1,
+        8,
+        8400
+      ]
+    }
+  },
+  "yolov8s_pre_s0": {
+    "onnx": "/content/wastebin-hailo-bench/models/onnx/yolov8s_pre_s0.onnx",
+    "ultralytics": "8.4.14",
+    "opset": 11,
+    "inputs": {
+      "images": [
+        1,
+        3,
+        640,
+        640
+      ]
+    },
+    "outputs": {
+      "output0": [
+        1,
+        8,
+        8400
+      ]
+    }
+  },
+  "yolov8m_pre_s0": {
+    "onnx": "/content/wastebin-hailo-bench/models/onnx/yolov8m_pre_s0.onnx",
+    "ultralytics": "8.4.14",
+    "opset": 11,
+    "inputs": {
+      "images": [
+        1,
+        3,
+        640,
+        640
+      ]
+    },
+    "outputs": {
+      "output0": [
+        1,
+        8,
+        8400
+      ]
+    }
+  }
+}

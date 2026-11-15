@@ -1,0 +1,52 @@
+{
+ "method": "grouped by upload session (Flickr id gap <= 10000; OpenLitterMap folder), whole groups assigned; best of seeds 0..499 by class-share balance (label counts only)",
+ "seed": 341,
+ "counts": {
+  "train": 1048,
+  "val": 227,
+  "test": 225
+ },
+ "boxes": {
+  "train": {
+   "Recycle": 682,
+   "Waste-to-Energy (RDF)": 1222,
+   "General": 1318,
+   "Refused": 114
+  },
+  "val": {
+   "Recycle": 143,
+   "Waste-to-Energy (RDF)": 263,
+   "General": 214,
+   "Refused": 33
+  },
+  "test": {
+   "Recycle": 171,
+   "Waste-to-Energy (RDF)": 290,
+   "General": 316,
+   "Refused": 18
+  }
+ },
+ "images_with_class": {
+  "train": {
+   "Recycle": 380,
+   "Waste-to-Energy (RDF)": 687,
+   "General": 519,
+   "Refused": 19
+  },
+  "val": {
+   "Recycle": 88,
+   "Waste-to-Energy (RDF)": 151,
+   "General": 102,
+   "Refused": 7
+  },
+  "test": {
+   "Recycle": 93,
+   "Waste-to-Energy (RDF)": 142,
+   "General": 117,
+   "Refused": 13
+  }
+ },
+ "annotations_sha256": "812c2e3f0d336b437f276597715de2abb08bb8a641599c45f593d233ec66457b",
+ "mapping_sha256_at_split_time": "1f8b694124e6b06cc09e89abaab4e6a6e0f611d6cff05b7fdc49409237f7737d",
+ "note": "Plastified paper bag (0 boxes) added to the mapping after the split was drawn; it changes no label, so the split is unchanged. Hash = final mapping."
+}
