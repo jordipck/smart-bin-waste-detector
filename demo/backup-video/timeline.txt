@@ -1,0 +1,21 @@
+total 113.92 s
+Title card: 0.00 to 6.50 s
+Scene A: 6.00 to 32.48 s
+   [6.0 to 10.3] This is the live demo app on this computer. Model YOLOv8m, threshold set to the 0.912 operating point.
+   [10.3 to 15.7] We pick a TACO validation photo from the app's fallback examples. It was not used for training.
+   [15.7 to 24.6] The app answers "USE: Waste-to-Energy (RDF) bin". The top score 0.977 is above the 0.912 threshold, so the lid would open.
+   [24.6 to 32.5] Live CPU inference on this computer took 200 ms (model only, printed by the app). The TACO label is Waste-to-Energy, so the answer is right.
+Scene B: 31.98 to 69.75 s
+   [32.0 to 36.2] Next, an aerosol can from the examples. Its TACO label is Refused, so no lid should open for it.
+   [36.2 to 46.9] At 0.912 the app says UNSURE. The top detection is Recycle at 0.819, below the threshold, so no lid opens and the user is asked.
+   [46.9 to 49.5] Now we click the F1 point button (0.207).
+   [49.5 to 55.9] At 0.207 the same Recycle 0.819 detection passes, and the app says "USE: Recycle bin". That is a wrong bin for a Refused item.
+   [55.9 to 63.1] A wrong bin for a Refused item is the costly error. The station uses 0.912, the 5-to-1 cost minimum on validation, and asks instead of guessing.
+   [63.1 to 69.8] Back at the 0.912 operating point, the app says UNSURE again.
+Scene C: 69.25 to 101.42 s
+   [69.3 to 73.6] A different input: the direct link to a Wikimedia Commons photo of a littered plastic bottle, pasted into the Image URL box.
+   [73.6 to 76.2] Load URL makes the app download the photo and run the model on it.
+   [76.2 to 85.3] At 0.912 the app says UNSURE. The top detection, Recycle at 0.902 on the bottle, is just below the threshold. Model time 144 ms on this CPU.
+   [85.3 to 96.8] At the F1 point (0.207) the app would use the Recycle bin, the bin for plastic bottles in the project's class mapping.
+   [96.8 to 102.4] Back at 0.912 the station asks the user. This web photo is not from TACO and has no ground-truth label.
+Closing card: 100.92 to 113.92 s

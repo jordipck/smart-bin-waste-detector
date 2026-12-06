@@ -17,10 +17,11 @@ from .metrics import evaluate
 
 COLUMNS = ["experiment", "run", "model", "init", "seed", "epochs", "precision", "runtime", "device",
            "val_mAP50", "val_mAP50_95", "val_mAP50_3cls", "val_precision", "val_recall", "conf_threshold",
+           "val_ask_rate_item", "val_ask_rate_image", "val_cost_5to1",
            "taco_test_mAP50", "taco_test_mAP50_95", "station_test_mAP50", "station_test_mAP50_95",
            "latency_mean_ms", "latency_p95_ms", "e2e_latency_ms", "fps", "model_size_MB", "status", "notes"]
 PROGRESS = ["experiment", "run", "init", "seed", "epochs", "val_mAP50", "val_mAP50_95", "val_mAP50_3cls", "val_precision", "val_recall",
-            "conf_threshold", "status"]      # + one val_AP50_<class> column per class, inserted after val_mAP50_95
+            "val_ask_rate_item", "val_ask_rate_image", "conf_threshold", "status"]      # + val_AP50_<class> and val_recall_<class> after val_mAP50_95
 NEEDS = {
     "trivial": "python -m eval.baselines (needs the dataset built)",
     "coco_zeroshot": "python -m eval.predict_pytorch --run baseline_coco",
@@ -88,7 +89,14 @@ def main():
             notes.append("precision/recall at this row's own best-F1 confidence (operating point not selected yet)")
         row.update(val_mAP50=f"{m['mAP50']:.4f}", val_mAP50_95=f"{m['mAP50_95']:.4f}", val_precision=f"{pr['precision']:.4f}",
                    val_recall=f"{pr['recall']:.4f}", conf_threshold=f"{pr['conf']:.3f}", status="measured")
+        st = m.get("station") or {}
+        if st:
+            row.update(val_ask_rate_item=f"{st['ask_rate_item']:.4f}",
+                       val_ask_rate_image=f"{st['ask_rate_image']:.4f}",
+                       val_cost_5to1=f"{st['cost']:.1f}")
         row["_per_class"] = {c: f"{v['AP50']:.4f}" for c, v in m["per_class"].items()}
+        row["_per_class_recall"] = {c: ("" if v.get("recall") is None else f"{v['recall']:.4f}")
+                                    for c, v in m["per_class"].items()}
         # review fix F2: mAP@0.5 over Recycle / WtE / General only (Refused has 4-7 val images, ~89% broken glass);
         # reported NEXT TO the 4-class mAP, decided before any result is seen.
         three = [v["AP50"] for c, v in m["per_class"].items() if cfg["names"][int(c)] != "Refused"]
@@ -131,9 +139,11 @@ def main():
 
     # progress table: FP32 PyTorch val rows + mean / spread over seeds
     ap_cols = [f"val_AP50_{n}" for n in cfg["names"]]
-    progress = PROGRESS[:8] + ap_cols + PROGRESS[8:]
+    rec_cols = [f"val_recall_{n}" for n in cfg["names"]]
+    progress = PROGRESS[:8] + ap_cols + rec_cols + PROGRESS[8:]
     for r in rows:
         r.update({ap_cols[int(c)]: v for c, v in r.get("_per_class", {}).items()})
+        r.update({rec_cols[int(c)]: v for c, v in r.get("_per_class_recall", {}).items()})
     prog = [{k: r.get(k, "") for k in progress} for r in rows if r["runtime"] in ("PyTorch", "none (constant prediction)")]
     groups = {}
     for run, spec in cfg["runs"].items():
@@ -146,7 +156,8 @@ def main():
                    init=init, seed=",".join(str(r["seed"]) for r in done), epochs=cfg["train"]["epochs"],
                    status="measured" if done else "pending")
         sd = dict(agg, experiment="sample std over seeds")
-        for k in ("val_mAP50", "val_mAP50_95", "val_mAP50_3cls", *ap_cols, "val_precision", "val_recall"):
+        for k in ("val_mAP50", "val_mAP50_95", "val_mAP50_3cls", *ap_cols, *rec_cols, "val_precision", "val_recall",
+                   "val_ask_rate_item", "val_ask_rate_image"):
             v = [float(r[k]) for r in done if r.get(k, "") != ""]
             agg[k] = f"{np.mean(v):.4f}" if v else ""
             sd[k] = f"{np.std(v, ddof=1):.4f}" if len(v) > 1 else ""

@@ -1,0 +1,25 @@
+Numbers shown in 2102666_backup_demo_6630261121.mp4 and where each was verified
+(R = repo-v14/docs/final_report_v3/2102666_Final_Report_6630261121.md, same text in the .pdf via pdftotext)
+
+Closing card (static, typed into make_video.py)
+- Validation mAP@0.5, YOLOv8m (yolov8m_pre_s0)   0.2443    R line 108 (Table 3, "0.2443", selected run);
+                                                            results/operating_point.json val_mAP50 = 0.24432275...
+- Locked test mAP@0.5, YOLOv8m Hailo INT8        0.2816    R line 197 (Table 8), line 13 (abstract), line 222
+- Hailo-8L latency, YOLOv8m                      32.55 ms  R line 172 (Table 7 "32.55 / 32.58"), line 176
+- CPU ONNX latency (Pi 5 CPU), YOLOv8m           1072.96 ms R line 171 (Table 7), line 176 ("1072.96 ms per frame");
+                                                            the report writes it without a thousands comma; the video shows 1,072.96 (same value)
+- Operating point 0.912 = 5-to-1 cost minimum on validation
+                                                 0.912     R line 85, line 138 (Table 5 "5-to-1 minimum");
+                                                            results/operating_point.json conf_5to1 = 0.912, chosen_on = val;
+                                                            demo/app.py T_COST (loaded from that json, default 0.912)
+- F1 point 0.207 (max mean F1, comparison only)  0.207     R line 85, line 135; operating_point.json conf_f1;
+                                                            demo/app.py T_F1; button label "F1 point 0.207"
+
+Scene captions (filled in at build time from the app's own panel text, read from the DOM during the recording;
+see raw/marks.json): top scores 0.977 / 0.819 / 0.902, the decision text, and the model-only inference times in ms.
+These are live CPU (ONNX Runtime FP32, this dev box) timings printed by the app, not Hailo timings.
+
+Class facts used in captions
+- Example batch_1_000105.JPG ground truth "Waste-to-Energy x1"  demo/examples/examples.json, also shown in the app panel
+- Example batch_1_000055.jpg ground truth "Refused x1"           demo/examples/examples.json, also shown in the app panel
+- Aerosol -> Refused, Clear/Other plastic bottle -> Recycle       configs/classes.yaml lines 16-19 and 79

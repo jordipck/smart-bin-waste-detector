@@ -1,0 +1,20 @@
+
+=== conf 0.207 ===
+rows=true class, cols=[->Recycle, ->WtE, ->General, ->Refused det, no detection]
+Recycle          [65, 22, 9, 0, 47] n_gt 143
+Waste-to-Energy  [15, 126, 18, 0, 104] n_gt 263
+General          [10, 25, 32, 0, 147] n_gt 214
+Refused          [2, 0, 0, 1, 30] n_gt 33
+correct (tp): 224 | wrong-bin from matched wrong class: 101 | stray lid-opening detections (no GT match): 235 | => wrong_bin total: 336
+stray detections by predicted class (0 Recycle, 1 WtE, 2 General, 3 Refused): {0: 53, 1: 115, 2: 67, 3: 2}
+fall_through: 328 | ignored Refused false positives: 2
+
+=== conf 0.912 ===
+rows=true class, cols=[->Recycle, ->WtE, ->General, ->Refused det, no detection]
+Recycle          [10, 2, 1, 0, 130] n_gt 143
+Waste-to-Energy  [1, 29, 3, 0, 230] n_gt 263
+General          [1, 2, 3, 0, 208] n_gt 214
+Refused          [0, 0, 0, 0, 33] n_gt 33
+correct (tp): 42 | wrong-bin from matched wrong class: 10 | stray lid-opening detections (no GT match): 0 | => wrong_bin total: 10
+stray detections by predicted class (0 Recycle, 1 WtE, 2 General, 3 Refused): {}
+fall_through: 601 | ignored Refused false positives: 0

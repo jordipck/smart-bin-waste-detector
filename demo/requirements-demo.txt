@@ -1,0 +1,8 @@
+# Live demo only (CPU, ONNX FP32). Tested with gradio 6.33.0, onnxruntime 1.32.0, Python 3.13; any gradio >= 5 should work.
+gradio>=5
+onnxruntime>=1.18
+opencv-python-headless
+numpy
+pyyaml
+requests
+pillow

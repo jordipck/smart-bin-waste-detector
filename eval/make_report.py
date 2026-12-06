@@ -76,6 +76,16 @@ def main():
     L += [f"![{c.stem}]({c.name})" for c in charts]
     (res / "progress_report.md").write_text("\n".join(L) + "\n")
     print(f"[ok] {res / 'progress_report.md'}")
+    # Lecture 14 summary is written only when val run files (and labels or data/taco4) are available.
+    try:
+        from .lecture14_summary import write_summary
+        curves = res / "curves"
+        if not curves.is_dir():
+            alt = repo_path("colab_results/results/curves")
+            curves = alt if alt.is_dir() else None
+        write_summary(cfg, curves_dir=curves)
+    except (FileNotFoundError, ValueError, SystemExit) as e:
+        print(f"[pending] lecture14_summary not written: {e}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3107 @@
+{
+ "class_names": [
+  "Recycle",
+  "Waste-to-Energy (RDF)",
+  "General",
+  "Refused"
+ ],
+ "settings": {
+  "eval": {
+   "imgsz": 640,
+   "conf": 0.001,
+   "iou_nms": 0.7,
+   "max_det": 300,
+   "bootstrap_rounds": 200
+  },
+  "latency": {
+   "warmup_runs": 50,
+   "timed_runs": 500,
+   "onnx_threads": 4
+  }
+ },
+ "operating_point": {
+  "run": "yolov8m_pre_s0",
+  "conf": 0.912,
+  "conf_5to1": 0.912,
+  "conf_f1": 0.207,
+  "chosen_on": "val",
+  "rule": "best fine-tuned run by val mAP50; conf = argmin (5*wrong_bin + 1*fall_through) on val (5-to-1 cost). conf_f1 = argmax mean F1 on val, kept for comparison.",
+  "rule_f1": "conf_f1 = argmax mean F1 on val",
+  "tie_break": "lowest cost, then fewer wrong_bin, then higher confidence",
+  "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin.",
+  "cost_weights": {
+   "wrong_bin": 5,
+   "fall_through": 1
+  },
+  "iou_match": 0.5,
+  "val_mAP50": 0.24432275543650336,
+  "cost_5to1": 651.0,
+  "wrong_bin": 10,
+  "fall_through": 601,
+  "ask_rate_item": 0.9203675344563553,
+  "ask_rate_image": 0.8942731277533039,
+  "n_images": 227,
+  "n_gt": 653,
+  "at_f1": {
+   "conf": 0.207,
+   "cost": 2008.0,
+   "wrong_bin": 336,
+   "fall_through": 328,
+   "ask_rate_item": 0.5022970903522205,
+   "ask_rate_image": 0.5286343612334802
+  },
+  "candidates": {
+   "yolov8n_pre_s0": 0.2206763551548783,
+   "yolov8n_pre_s1": 0.20977406044467536,
+   "yolov8n_pre_s2": 0.22404026690683304,
+   "yolov8s_pre_s0": 0.230235471012584,
+   "yolov8m_pre_s0": 0.24432275543650336
+  }
+ },
+ "runs": {
+  "baseline_trivial": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.0,
+      "mAP50_95": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "best_conf": 0.0,
+      "per_class": {
+       "0": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 143,
+        "tp": 0,
+        "fp": 0,
+        "fn": 143,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "1": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 227,
+        "fn": 214,
+        "precision": 0.0,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 227,
+       "fall_through": 651,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 1786.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.996937212863706,
+       "ask_rate_image": 0.9955947136563876,
+       "n_images_asked": 226,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.0,
+       0.0
+      ],
+      "ask_rate_item_ci95": [
+       0.9927490470960656,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       0.9823788546255506,
+       1.0
+      ]
+     },
+     "latency": null,
+     "e2e": null,
+     "versions": null,
+     "host": null
+    }
+   }
+  },
+  "baseline_coco": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.75,
+       "recall": 0.0043263751609791375,
+       "f1": 0.008505557393016559
+      },
+      "mAP50": 0.09292675457309628,
+      "mAP50_95": 0.07303836900186082,
+      "precision": 0.06866614747424687,
+      "recall": 0.1823832061474647,
+      "best_conf": 0.0,
+      "per_class": {
+       "0": {
+        "AP50": 0.2621245826757487,
+        "AP50_95": 0.21081502711383418,
+        "n_gt": 143,
+        "tp": 2,
+        "fp": 0,
+        "fn": 141,
+        "precision": 1.0,
+        "recall": 0.013986013986013986,
+        "recall_ci95": [
+         0.0,
+         0.03335616438356165
+        ]
+       },
+       "1": {
+        "AP50": 0.10958243561663643,
+        "AP50_95": 0.0813384488936091,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 0,
+        "fn": 214,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 651,
+       "tp": 2,
+       "refused_fp_ignored": 0,
+       "cost": 651.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.996937212863706,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 227,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.07428301340031188,
+       0.11971188595498493
+      ],
+      "ask_rate_item_ci95": [
+       0.9921482106356055,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 6.666770665999593,
+      "p50_ms": 6.494076999842946,
+      "p95_ms": 7.697829649987394,
+      "fps": 149.99766005151213
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 3.685534594600958,
+        "p50_ms": 3.592626999989079,
+        "p95_ms": 5.923231699887309,
+        "fps": 271.331057769727
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 10.034247918918334,
+        "p50_ms": 9.369960500066554,
+        "p95_ms": 13.15607210002554,
+        "fps": 99.65868972747062
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.6304042072023721,
+        "p50_ms": 1.5058784999837371,
+        "p95_ms": 2.4848309001185953,
+        "fps": 613.3448353374349
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 15.350186720721664,
+       "p50_ms": 14.640848499993808,
+       "p95_ms": 19.3607361499744,
+       "fps": 65.14578735710562
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   }
+  },
+  "yolov8n_pre_s0": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.9207332155110214,
+       "recall": 0.029539952313996216,
+       "f1": 0.054703809801363794
+      },
+      "mAP50": 0.22067653666782108,
+      "mAP50_95": 0.15551361774048603,
+      "precision": 0.52332268836049,
+      "recall": 0.2423460791722403,
+      "best_conf": 0.22022022022022023,
+      "per_class": {
+       "0": {
+        "AP50": 0.3746115281653261,
+        "AP50_95": 0.2723419382390321,
+        "n_gt": 143,
+        "tp": 12,
+        "fp": 2,
+        "fn": 131,
+        "precision": 0.8571428571428571,
+        "recall": 0.08391608391608392,
+        "recall_ci95": [
+         0.03723468430224765,
+         0.13672165715703302
+        ]
+       },
+       "1": {
+        "AP50": 0.4045878511956631,
+        "AP50_95": 0.2825315493345607,
+        "n_gt": 263,
+        "tp": 7,
+        "fp": 1,
+        "fn": 256,
+        "precision": 0.875,
+        "recall": 0.026615969581749048,
+        "recall_ci95": [
+         0.007487194315928619,
+         0.046833516995846404
+        ]
+       },
+       "2": {
+        "AP50": 0.10234167184490131,
+        "AP50_95": 0.06677895969897815,
+        "n_gt": 214,
+        "tp": 1,
+        "fp": 0,
+        "fn": 213,
+        "precision": 1.0,
+        "recall": 0.004672897196261682,
+        "recall_ci95": [
+         0.0,
+         0.018433179723502304
+        ]
+       },
+       "3": {
+        "AP50": 0.0011650954653937948,
+        "AP50_95": 0.0004020236893731262,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 3,
+       "fall_through": 631,
+       "tp": 20,
+       "refused_fp_ignored": 0,
+       "cost": 646.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9663093415007658,
+       "ask_rate_image": 0.9691629955947136,
+       "n_images_asked": 220,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.19258036675997756,
+       0.2600965538363934
+      ],
+      "ask_rate_item_ci95": [
+       0.9485252569270436,
+       0.9805429643435646
+      ],
+      "ask_rate_image_ci95": [
+       0.947136563876652,
+       0.986784140969163
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 7.383125516001201,
+      "p50_ms": 7.0382100000188075,
+      "p95_ms": 10.257748349931711,
+      "fps": 135.44399290418855
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.448796144138747,
+        "p50_ms": 4.112457499786615,
+        "p95_ms": 7.038264250013526,
+        "fps": 224.77991069954777
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 9.420893824330182,
+        "p50_ms": 8.603780000157712,
+        "p95_ms": 12.802765549872674,
+        "fps": 106.14704067860559
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.0641443018009447,
+        "p50_ms": 1.052480999760519,
+        "p95_ms": 1.3807888001338142,
+        "fps": 939.7221770652837
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 14.933834270269873,
+       "p50_ms": 14.386710499820765,
+       "p95_ms": 20.109027150078873,
+       "fps": 66.96203948042934
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   },
+   "onnx_fp32_pi5cpu": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.9207332155110214,
+       "recall": 0.029539952313996216,
+       "f1": 0.054703809801363794
+      },
+      "mAP50": 0.2205431096869442,
+      "mAP50_95": 0.1555780549388362,
+      "precision": 0.5237690109947961,
+      "recall": 0.24409433092049201,
+      "best_conf": 0.22022022022022023,
+      "per_class": {
+       "0": {
+        "AP50": 0.37470655621649696,
+        "AP50_95": 0.2730426782708427,
+        "n_gt": 143,
+        "tp": 12,
+        "fp": 2,
+        "fn": 131,
+        "precision": 0.8571428571428571,
+        "recall": 0.08391608391608392,
+        "recall_ci95": [
+         0.03723468430224765,
+         0.13672165715703302
+        ]
+       },
+       "1": {
+        "AP50": 0.40386026729097246,
+        "AP50_95": 0.28214773407714555,
+        "n_gt": 263,
+        "tp": 7,
+        "fp": 1,
+        "fn": 256,
+        "precision": 0.875,
+        "recall": 0.026615969581749048,
+        "recall_ci95": [
+         0.007487194315928619,
+         0.046833516995846404
+        ]
+       },
+       "2": {
+        "AP50": 0.10242619954246296,
+        "AP50_95": 0.06671677639947506,
+        "n_gt": 214,
+        "tp": 1,
+        "fp": 0,
+        "fn": 213,
+        "precision": 1.0,
+        "recall": 0.004672897196261682,
+        "recall_ci95": [
+         0.0,
+         0.018433179723502304
+        ]
+       },
+       "3": {
+        "AP50": 0.0011794156978444923,
+        "AP50_95": 0.00040503100788151817,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 3,
+       "fall_through": 631,
+       "tp": 20,
+       "refused_fp_ignored": 0,
+       "cost": 646.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9663093415007658,
+       "ask_rate_image": 0.9691629955947136,
+       "n_images_asked": 220,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.1924113555225371,
+       0.26012173643794984
+      ],
+      "ask_rate_item_ci95": [
+       0.9485252569270436,
+       0.9805429643435646
+      ],
+      "ask_rate_image_ci95": [
+       0.947136563876652,
+       0.986784140969163
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 161.15345659599507,
+      "p50_ms": 161.1184895000406,
+      "p95_ms": 161.80471834994705,
+      "fps": 6.2052655966726045
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 3.6817771666696406,
+        "p50_ms": 3.634400500004631,
+        "p95_ms": 4.397650100014516,
+        "fps": 271.60796396174953
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 161.60104009459445,
+        "p50_ms": 161.5817315000072,
+        "p95_ms": 162.2843898000383,
+        "fps": 6.188078983988235
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.4928924864822244,
+        "p50_ms": 0.4663459999960651,
+        "p95_ms": 0.735045450034022,
+        "fps": 2028.8400156736086
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 165.77570974774628,
+       "p50_ms": 165.78725149997808,
+       "p95_ms": 166.65959009997096,
+       "fps": 6.0322468323113005
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "onnxruntime": "1.24.1",
+      "numpy": "2.2.4"
+     },
+     "host": {
+      "platform": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "python": "3.13.5",
+      "cpu_model": "Model\t\t: Raspberry Pi 5 Model B Rev 1.1"
+     }
+    },
+    "test": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.8887550899349685,
+       "recall": 0.04206947720785956,
+       "f1": 0.07341475418781074
+      },
+      "mAP50": 0.209453617955036,
+      "mAP50_95": 0.15068645846987305,
+      "precision": 0.5149133597908456,
+      "recall": 0.255760527464449,
+      "best_conf": 0.15015015015015015,
+      "per_class": {
+       "0": {
+        "AP50": 0.388134251860131,
+        "AP50_95": 0.30041026015078404,
+        "n_gt": 171,
+        "tp": 24,
+        "fp": 5,
+        "fn": 147,
+        "precision": 0.8275862068965517,
+        "recall": 0.14035087719298245
+       },
+       "1": {
+        "AP50": 0.32885157148482586,
+        "AP50_95": 0.23268893998928092,
+        "n_gt": 290,
+        "tp": 7,
+        "fp": 3,
+        "fn": 283,
+        "precision": 0.7,
+        "recall": 0.02413793103448276
+       },
+       "2": {
+        "AP50": 0.11812495858741531,
+        "AP50_95": 0.06712688250375642,
+        "n_gt": 316,
+        "tp": 0,
+        "fp": 0,
+        "fn": 316,
+        "precision": null,
+        "recall": 0.0
+       },
+       "3": {
+        "AP50": 0.0027036898877717567,
+        "AP50_95": 0.0025197512356707986,
+        "n_gt": 18,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": null,
+        "recall": 0.0
+       }
+      },
+      "n_images": 225,
+      "n_gt": 795,
+      "station": {
+       "wrong_bin": 8,
+       "fall_through": 758,
+       "tp": 31,
+       "refused_fp_ignored": 0,
+       "cost": 798.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9534591194968554,
+       "ask_rate_image": 0.9466666666666667,
+       "n_images_asked": 213,
+       "n_images": 225,
+       "n_gt": 795,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      }
+     }
+    }
+   },
+   "hailo_int8_pi5": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.2175839838152364,
+      "mAP50_95": 0.1528107924748497,
+      "precision": 0.49854333474910406,
+      "recall": 0.2741034905892232,
+      "best_conf": 0.16816816816816815,
+      "per_class": {
+       "0": {
+        "AP50": 0.37363033204981055,
+        "AP50_95": 0.26701961601581814,
+        "n_gt": 143,
+        "tp": 0,
+        "fp": 0,
+        "fn": 143,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "1": {
+        "AP50": 0.38712771465264884,
+        "AP50_95": 0.27236088406067605,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.10957788855848616,
+        "AP50_95": 0.07186266982290454,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 0,
+        "fn": 214,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 653,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 653.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 227,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.1935065087589525,
+       0.25726896322257875
+      ],
+      "ask_rate_item_ci95": [
+       1.0,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 9.596064003999233,
+      "p50_ms": 9.593750000021828,
+      "p95_ms": 9.62903449997441,
+      "fps": 104.20939247416882
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.418686175676094,
+        "p50_ms": 4.491620999999668,
+        "p95_ms": 4.574531850010999,
+        "fps": 226.31161396000067
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 10.049149918917996,
+        "p50_ms": 10.03365849999227,
+        "p95_ms": 10.082132549990774,
+        "fps": 99.5109047102037
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.2876671756768234,
+        "p50_ms": 0.2874234999978853,
+        "p95_ms": 0.3006793000068342,
+        "fps": 3476.2395036805983
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 14.755503270270912,
+       "p50_ms": 14.823582500000043,
+       "p95_ms": 14.937960950020113,
+       "fps": 67.77132448032319
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "hailort": "HailoRT-CLI version 4.23.0",
+      "hailo_platform": "4.23.0",
+      "numpy": "2.2.4"
+     },
+     "host": {
+      "platform": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "python": "3.13.5",
+      "hailort_cli": "HailoRT-CLI version 4.23.0",
+      "hailort_python": "4.23.0",
+      "fw_identify": "Executing on device: 0001:01:00.0\nIdentifying board\nControl Protocol Version: 2\nFirmware Version: 4.23.0 (release,app,extended context switch buffer)\nLogger Version: 0\nBoard Name: Hailo-8\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\nDevice Architecture: HAILO8L",
+      "pcie_lnksta": "",
+      "pcie_gen": "unknown (run: sudo lspci -vv | grep LnkSta)",
+      "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "kernel": "6.18.50+rpt-rpi-2712",
+      "pi_model": "Raspberry Pi 5 Model B Rev 1.1",
+      "throttled_at_start": "throttled=0x0"
+     }
+    },
+    "test": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.22116369987610132,
+      "mAP50_95": 0.16091827136253106,
+      "precision": 0.5221432665097754,
+      "recall": 0.24753915652655573,
+      "best_conf": 0.15715715715715717,
+      "per_class": {
+       "0": {
+        "AP50": 0.41522650429315633,
+        "AP50_95": 0.3197460609986186,
+        "n_gt": 171,
+        "tp": 0,
+        "fp": 0,
+        "fn": 171,
+        "precision": null,
+        "recall": 0.0
+       },
+       "1": {
+        "AP50": 0.335773722936067,
+        "AP50_95": 0.24241669200179872,
+        "n_gt": 290,
+        "tp": 0,
+        "fp": 0,
+        "fn": 290,
+        "precision": null,
+        "recall": 0.0
+       },
+       "2": {
+        "AP50": 0.1278447741403691,
+        "AP50_95": 0.07600955529998502,
+        "n_gt": 316,
+        "tp": 0,
+        "fp": 0,
+        "fn": 316,
+        "precision": null,
+        "recall": 0.0
+       },
+       "3": {
+        "AP50": 0.005809798134812891,
+        "AP50_95": 0.005500777149721888,
+        "n_gt": 18,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": null,
+        "recall": 0.0
+       }
+      },
+      "n_images": 225,
+      "n_gt": 795,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 795,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 795.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 225,
+       "n_images": 225,
+       "n_gt": 795,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      }
+     }
+    }
+   }
+  },
+  "yolov8n_scratch_s0": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.12231744666767753,
+      "mAP50_95": 0.0756350469267679,
+      "precision": 0.4362152976039905,
+      "recall": 0.23474797740548778,
+      "best_conf": 0.12212212212212212,
+      "per_class": {
+       "0": {
+        "AP50": 0.16662117310674762,
+        "AP50_95": 0.09893005185918995,
+        "n_gt": 143,
+        "tp": 0,
+        "fp": 0,
+        "fn": 143,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "1": {
+        "AP50": 0.25011470566501615,
+        "AP50_95": 0.15921768448525922,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.07253390789894638,
+        "AP50_95": 0.044392451362622404,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 0,
+        "fn": 214,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 653,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 653.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 227,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.11335622859155021,
+       0.14327845003263295
+      ],
+      "ask_rate_item_ci95": [
+       1.0,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 6.79389237399846,
+      "p50_ms": 6.546603499828052,
+      "p95_ms": 8.1445021492982,
+      "fps": 147.19102760991524
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.311042144181884,
+        "p50_ms": 4.172768000444194,
+        "p95_ms": 6.277644549800243,
+        "fps": 231.96247370246303
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 9.405320139616347,
+        "p50_ms": 8.676569999806816,
+        "p95_ms": 12.858352150260544,
+        "fps": 106.32280296211067
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.9902607702733311,
+        "p50_ms": 1.009659499686677,
+        "p95_ms": 1.3126202998137158,
+        "fps": 1009.8350151990578
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 14.70662305407156,
+       "p50_ms": 14.19650299976638,
+       "p95_ms": 18.823900399911505,
+       "fps": 67.99657517047382
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   }
+  },
+  "yolov8n_pre_s1": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.6991323388410606,
+       "recall": 0.03861352860461502,
+       "f1": 0.06757607740728339
+      },
+      "mAP50": 0.2097672351451918,
+      "mAP50_95": 0.1471055807851127,
+      "precision": 0.5279403499189316,
+      "recall": 0.23837510481127616,
+      "best_conf": 0.25625625625625625,
+      "per_class": {
+       "0": {
+        "AP50": 0.37323584260299514,
+        "AP50_95": 0.26608035767143123,
+        "n_gt": 143,
+        "tp": 18,
+        "fp": 6,
+        "fn": 125,
+        "precision": 0.75,
+        "recall": 0.1258741258741259,
+        "recall_ci95": [
+         0.06715174129353234,
+         0.2
+        ]
+       },
+       "1": {
+        "AP50": 0.37563384046026554,
+        "AP50_95": 0.26363485376432705,
+        "n_gt": 263,
+        "tp": 6,
+        "fp": 3,
+        "fn": 257,
+        "precision": 0.6666666666666666,
+        "recall": 0.022813688212927757,
+        "recall_ci95": [
+         0.00604127579737336,
+         0.04382798476423975
+        ]
+       },
+       "2": {
+        "AP50": 0.08925514194257818,
+        "AP50_95": 0.05844441421937417,
+        "n_gt": 214,
+        "tp": 1,
+        "fp": 1,
+        "fn": 213,
+        "precision": 0.5,
+        "recall": 0.004672897196261682,
+        "recall_ci95": [
+         0.0,
+         0.018433179723502304
+        ]
+       },
+       "3": {
+        "AP50": 0.0009441155749283771,
+        "AP50_95": 0.0002626974853183317,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 10,
+       "fall_through": 619,
+       "tp": 25,
+       "refused_fp_ignored": 0,
+       "cost": 669.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9479326186830015,
+       "ask_rate_image": 0.9427312775330396,
+       "n_images_asked": 214,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.1812068111418856,
+       0.25210376132412055
+      ],
+      "ask_rate_item_ci95": [
+       0.9290076776064321,
+       0.9645775369827377
+      ],
+      "ask_rate_image_ci95": [
+       0.9118942731277533,
+       0.9691629955947136
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 7.391813724010717,
+      "p50_ms": 6.871524500184023,
+      "p95_ms": 10.558546899983401,
+      "fps": 135.28479441408473
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 3.041996774783485,
+        "p50_ms": 2.8185090004626545,
+        "p95_ms": 5.067273200620548,
+        "fps": 328.7314464924688
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 8.716327860310155,
+        "p50_ms": 8.553201000268018,
+        "p95_ms": 9.092013000145016,
+        "fps": 114.72721265494214
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.074000018053158,
+        "p50_ms": 1.0469214998920506,
+        "p95_ms": 1.302594300113924,
+        "fps": 931.0986808107341
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 12.832324653146799,
+       "p50_ms": 12.447347000033915,
+       "p95_ms": 15.158905299676915,
+       "fps": 77.92820295851661
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   }
+  },
+  "yolov8n_scratch_s1": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.12245461842270572,
+      "mAP50_95": 0.07788330589360562,
+      "precision": 0.4283801926634696,
+      "recall": 0.23875291128984752,
+      "best_conf": 0.11911911911911911,
+      "per_class": {
+       "0": {
+        "AP50": 0.16400953242577496,
+        "AP50_95": 0.10965730966688587,
+        "n_gt": 143,
+        "tp": 0,
+        "fp": 0,
+        "fn": 143,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "1": {
+        "AP50": 0.25565274611902356,
+        "AP50_95": 0.1619041549268923,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.06940743973476891,
+        "AP50_95": 0.03944763019276545,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 0,
+        "fn": 214,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0007487554112554111,
+        "AP50_95": 0.0005241287878787877,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 653,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 653.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 227,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.11465934228465957,
+       0.14580889655703694
+      ],
+      "ask_rate_item_ci95": [
+       1.0,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 7.8511106640125945,
+      "p50_ms": 7.108780999715236,
+      "p95_ms": 11.495639550412305,
+      "fps": 127.37051390496052
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 3.8859723693693358,
+        "p50_ms": 3.527045000282669,
+        "p95_ms": 5.4025909999836585,
+        "fps": 257.3358492927968
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 8.711378292773917,
+        "p50_ms": 8.564310999645386,
+        "p95_ms": 8.919072399339711,
+        "fps": 114.79239752789744
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.9667704640165325,
+        "p50_ms": 0.9847450000961544,
+        "p95_ms": 1.2142801497248001,
+        "fps": 1034.3716913375822
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 13.564121126159785,
+       "p50_ms": 13.220486499903927,
+       "p95_ms": 15.271625200466588,
+       "fps": 73.72390667253762
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   }
+  },
+  "yolov8n_pre_s2": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.8660928736093129,
+       "recall": 0.0464933342615077,
+       "f1": 0.08476315602338283
+      },
+      "mAP50": 0.22406635513010603,
+      "mAP50_95": 0.15893082101738515,
+      "precision": 0.530894179277505,
+      "recall": 0.27319945954135383,
+      "best_conf": 0.2012012012012012,
+      "per_class": {
+       "0": {
+        "AP50": 0.39007124111422803,
+        "AP50_95": 0.2809099492302535,
+        "n_gt": 143,
+        "tp": 15,
+        "fp": 2,
+        "fn": 128,
+        "precision": 0.8823529411764706,
+        "recall": 0.1048951048951049,
+        "recall_ci95": [
+         0.050350719424460434,
+         0.16046875000000005
+        ]
+       },
+       "1": {
+        "AP50": 0.381479595144669,
+        "AP50_95": 0.27517179635188915,
+        "n_gt": 263,
+        "tp": 15,
+        "fp": 4,
+        "fn": 248,
+        "precision": 0.7894736842105263,
+        "recall": 0.057034220532319393,
+        "recall_ci95": [
+         0.03040685834721807,
+         0.09201880877742948
+        ]
+       },
+       "2": {
+        "AP50": 0.12399494579069399,
+        "AP50_95": 0.07936090436038422,
+        "n_gt": 214,
+        "tp": 4,
+        "fp": 1,
+        "fn": 210,
+        "precision": 0.8,
+        "recall": 0.018691588785046728,
+        "recall_ci95": [
+         0.0,
+         0.04613279865295996
+        ]
+       },
+       "3": {
+        "AP50": 0.0007196384708331679,
+        "AP50_95": 0.0002806341270137797,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 7,
+       "fall_through": 614,
+       "tp": 34,
+       "refused_fp_ignored": 0,
+       "cost": 649.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9402756508422665,
+       "ask_rate_image": 0.920704845814978,
+       "n_images_asked": 209,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.2001687285157082,
+       0.26291939131256653
+      ],
+      "ask_rate_item_ci95": [
+       0.9138838662606268,
+       0.9598629442265282
+      ],
+      "ask_rate_image_ci95": [
+       0.8809471365638766,
+       0.9515418502202643
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 7.831827825986693,
+      "p50_ms": 7.223086999147199,
+      "p95_ms": 11.106632851442553,
+      "fps": 127.68411438794813
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.280447328784322,
+        "p50_ms": 4.044622000947129,
+        "p95_ms": 6.721826349348703,
+        "fps": 233.62044272228135
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 9.018814932419405,
+        "p50_ms": 8.562915500078816,
+        "p95_ms": 12.343263550064872,
+        "fps": 110.87931258078694
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.080986328791344,
+        "p50_ms": 1.0303159988325206,
+        "p95_ms": 1.3936797495261999,
+        "fps": 925.0810795341926
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 14.380248589995071,
+       "p50_ms": 14.089894500102673,
+       "p95_ms": 18.701831351063444,
+       "fps": 69.53982705804829
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   }
+  },
+  "yolov8n_scratch_s2": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.11979332857069398,
+      "mAP50_95": 0.07766226822038907,
+      "precision": 0.41801558987305165,
+      "recall": 0.23967005685405884,
+      "best_conf": 0.11611611611611611,
+      "per_class": {
+       "0": {
+        "AP50": 0.15655372281127106,
+        "AP50_95": 0.10046141550892418,
+        "n_gt": 143,
+        "tp": 0,
+        "fp": 0,
+        "fn": 143,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "1": {
+        "AP50": 0.253381092200198,
+        "AP50_95": 0.16860573702834375,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.06843720890587437,
+        "AP50_95": 0.0410210170884856,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 0,
+        "fn": 214,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0008012903654324567,
+        "AP50_95": 0.0005609032558027197,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 653,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 653.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 227,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.11188512099240891,
+       0.14169387667872585
+      ],
+      "ask_rate_item_ci95": [
+       1.0,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 6.820799095996335,
+      "p50_ms": 6.662058499387058,
+      "p95_ms": 8.005495000543306,
+      "fps": 146.61038771644496
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 5.111061594574052,
+        "p50_ms": 4.598744000759325,
+        "p95_ms": 7.7306369497819105,
+        "fps": 195.65406941321328
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 10.010822067547329,
+        "p50_ms": 9.41951499953575,
+        "p95_ms": 13.826367799720174,
+        "fps": 99.89189631506476
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.1562169910010542,
+        "p50_ms": 1.1289914991721162,
+        "p95_ms": 1.733052149484137,
+        "fps": 864.889556011626
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 16.278100653122433,
+       "p50_ms": 15.692023000156041,
+       "p95_ms": 22.187805450812448,
+       "fps": 61.43222856950341
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   }
+  },
+  "yolov8s_pre_s0": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.7422330447073897,
+       "recall": 0.04819482770329961,
+       "f1": 0.08705645745761295
+      },
+      "mAP50": 0.23028368749154268,
+      "mAP50_95": 0.16692980149045678,
+      "precision": 0.2895035995271606,
+      "recall": 0.27982997944168037,
+      "best_conf": 0.24124124124124124,
+      "per_class": {
+       "0": {
+        "AP50": 0.38277145837383486,
+        "AP50_95": 0.3011223204404233,
+        "n_gt": 143,
+        "tp": 13,
+        "fp": 2,
+        "fn": 130,
+        "precision": 0.8666666666666667,
+        "recall": 0.09090909090909091,
+        "recall_ci95": [
+         0.04822281167108754,
+         0.13608817572830662
+        ]
+       },
+       "1": {
+        "AP50": 0.41890427830896426,
+        "AP50_95": 0.29687010168133493,
+        "n_gt": 263,
+        "tp": 22,
+        "fp": 9,
+        "fn": 241,
+        "precision": 0.7096774193548387,
+        "recall": 0.08365019011406843,
+        "recall_ci95": [
+         0.05016304347826087,
+         0.12141544117647061
+        ]
+       },
+       "2": {
+        "AP50": 0.11766948382934866,
+        "AP50_95": 0.0691939937499388,
+        "n_gt": 214,
+        "tp": 3,
+        "fp": 4,
+        "fn": 211,
+        "precision": 0.42857142857142855,
+        "recall": 0.014018691588785047,
+        "recall_ci95": [
+         0.0,
+         0.041474654377880185
+        ]
+       },
+       "3": {
+        "AP50": 0.0017895294540229885,
+        "AP50_95": 0.0005327900901301214,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 15,
+       "fall_through": 603,
+       "tp": 38,
+       "refused_fp_ignored": 0,
+       "cost": 678.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9234303215926493,
+       "ask_rate_image": 0.8986784140969163,
+       "n_images_asked": 204,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.20423320285836047,
+       0.27395495106417744
+      ],
+      "ask_rate_item_ci95": [
+       0.9016703312914465,
+       0.9457607709346235
+      ],
+      "ask_rate_image_ci95": [
+       0.8634361233480177,
+       0.9383259911894273
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 11.104606465934921,
+      "p50_ms": 11.093446500126447,
+      "p95_ms": 11.409590399671288,
+      "fps": 90.05271848828258
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.598709612682715,
+        "p50_ms": 4.118246000871295,
+        "p95_ms": 7.329412999206397,
+        "fps": 217.45230384673877
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 12.517837000003153,
+        "p50_ms": 12.544113499643572,
+        "p95_ms": 14.771395250318164,
+        "fps": 79.88600586505066
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.1680360090673554,
+        "p50_ms": 1.130200999796216,
+        "p95_ms": 1.4929154505807671,
+        "fps": 856.1379891005864
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 18.284582621753223,
+       "p50_ms": 17.969817999983206,
+       "p95_ms": 22.286332051226054,
+       "fps": 54.69088470251965
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   },
+   "onnx_fp32_pi5cpu": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.7422330447073897,
+       "recall": 0.04819482770329961,
+       "f1": 0.08705645745761295
+      },
+      "mAP50": 0.23052704142606875,
+      "mAP50_95": 0.16694541605733998,
+      "precision": 0.2903604187321026,
+      "recall": 0.28055462252062247,
+      "best_conf": 0.24024024024024024,
+      "per_class": {
+       "0": {
+        "AP50": 0.3840171114415671,
+        "AP50_95": 0.30108690755983825,
+        "n_gt": 143,
+        "tp": 13,
+        "fp": 2,
+        "fn": 130,
+        "precision": 0.8666666666666667,
+        "recall": 0.09090909090909091,
+        "recall_ci95": [
+         0.04822281167108754,
+         0.13608817572830662
+        ]
+       },
+       "1": {
+        "AP50": 0.4185352574671451,
+        "AP50_95": 0.29696254874926736,
+        "n_gt": 263,
+        "tp": 22,
+        "fp": 9,
+        "fn": 241,
+        "precision": 0.7096774193548387,
+        "recall": 0.08365019011406843,
+        "recall_ci95": [
+         0.05016304347826087,
+         0.12141544117647061
+        ]
+       },
+       "2": {
+        "AP50": 0.11777832314216707,
+        "AP50_95": 0.06920281704251541,
+        "n_gt": 214,
+        "tp": 3,
+        "fp": 4,
+        "fn": 211,
+        "precision": 0.42857142857142855,
+        "recall": 0.014018691588785047,
+        "recall_ci95": [
+         0.0,
+         0.041474654377880185
+        ]
+       },
+       "3": {
+        "AP50": 0.0017774736533957844,
+        "AP50_95": 0.0005293908777391046,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 15,
+       "fall_through": 603,
+       "tp": 38,
+       "refused_fp_ignored": 0,
+       "cost": 678.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9234303215926493,
+       "ask_rate_image": 0.8986784140969163,
+       "n_images_asked": 204,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.20460777051779358,
+       0.2747752429401532
+      ],
+      "ask_rate_item_ci95": [
+       0.9016703312914465,
+       0.9457607709346235
+      ],
+      "ask_rate_image_ci95": [
+       0.8634361233480177,
+       0.9383259911894273
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 448.4446089779979,
+      "p50_ms": 448.2996904999368,
+      "p95_ms": 450.4729925499191,
+      "fps": 2.2299298062228754
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 3.6665149099097083,
+        "p50_ms": 3.7148090000300726,
+        "p95_ms": 3.941408299925797,
+        "fps": 272.73856088713575
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 448.13296095946134,
+        "p50_ms": 448.0700984999544,
+        "p95_ms": 451.7949050999164,
+        "fps": 2.231480580805707
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.5282501981936105,
+        "p50_ms": 0.47073749999526626,
+        "p95_ms": 0.7749892500044098,
+        "fps": 1893.0423564810233
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 452.3277260675646,
+       "p50_ms": 452.3528409999926,
+       "p95_ms": 456.00256105001904,
+       "fps": 2.210786432867547
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "onnxruntime": "1.24.1",
+      "numpy": "2.2.4"
+     },
+     "host": {
+      "platform": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "python": "3.13.5",
+      "cpu_model": "Model\t\t: Raspberry Pi 5 Model B Rev 1.1"
+     }
+    },
+    "test": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.7229728941773973,
+       "recall": 0.05625751693496825,
+       "f1": 0.09771089708479049
+      },
+      "mAP50": 0.22335834062913473,
+      "mAP50_95": 0.1651474014849251,
+      "precision": 0.2953965041598232,
+      "recall": 0.2529638329630815,
+      "best_conf": 0.22622622622622623,
+      "per_class": {
+       "0": {
+        "AP50": 0.40196932931660406,
+        "AP50_95": 0.323249413596631,
+        "n_gt": 171,
+        "tp": 24,
+        "fp": 8,
+        "fn": 147,
+        "precision": 0.75,
+        "recall": 0.14035087719298245
+       },
+       "1": {
+        "AP50": 0.34918497107719476,
+        "AP50_95": 0.25253583245171185,
+        "n_gt": 290,
+        "tp": 21,
+        "fp": 7,
+        "fn": 269,
+        "precision": 0.75,
+        "recall": 0.07241379310344828
+       },
+       "2": {
+        "AP50": 0.13467742094783286,
+        "AP50_95": 0.0776808534171218,
+        "n_gt": 316,
+        "tp": 2,
+        "fp": 4,
+        "fn": 314,
+        "precision": 0.3333333333333333,
+        "recall": 0.006329113924050633
+       },
+       "3": {
+        "AP50": 0.007601641174907252,
+        "AP50_95": 0.007123506474235687,
+        "n_gt": 18,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": null,
+        "recall": 0.0
+       }
+      },
+      "n_images": 225,
+      "n_gt": 795,
+      "station": {
+       "wrong_bin": 19,
+       "fall_through": 731,
+       "tp": 47,
+       "refused_fp_ignored": 0,
+       "cost": 826.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.919496855345912,
+       "ask_rate_image": 0.9333333333333333,
+       "n_images_asked": 210,
+       "n_images": 225,
+       "n_gt": 795,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      }
+     }
+    }
+   },
+   "hailo_int8_pi5": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.24023332572512862,
+      "mAP50_95": 0.17836110761299925,
+      "precision": 0.3160315090601328,
+      "recall": 0.26514778060142624,
+      "best_conf": 0.26326326326326327,
+      "per_class": {
+       "0": {
+        "AP50": 0.40021882424738553,
+        "AP50_95": 0.31681054454620183,
+        "n_gt": 143,
+        "tp": 0,
+        "fp": 0,
+        "fn": 143,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "1": {
+        "AP50": 0.4370352955731124,
+        "AP50_95": 0.31986624761760923,
+        "n_gt": 263,
+        "tp": 0,
+        "fp": 0,
+        "fn": 263,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "2": {
+        "AP50": 0.1236791830800166,
+        "AP50_95": 0.07676763828818603,
+        "n_gt": 214,
+        "tp": 0,
+        "fp": 0,
+        "fn": 214,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "3": {
+        "AP50": 0.0,
+        "AP50_95": 0.0,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 653,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 653.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 227,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.22014666153427404,
+       0.2825680894264147
+      ],
+      "ask_rate_item_ci95": [
+       1.0,
+       1.0
+      ],
+      "ask_rate_image_ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 18.717827674000887,
+      "p50_ms": 18.733875999998872,
+      "p95_ms": 18.757532700013257,
+      "fps": 53.425003019394325
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.416322022518568,
+        "p50_ms": 4.484202000014648,
+        "p95_ms": 4.620847449959342,
+        "fps": 226.43276348532973
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 17.94249613963966,
+        "p50_ms": 17.939119000033088,
+        "p95_ms": 17.990377700013482,
+        "fps": 55.73360541461892
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.2842260991020044,
+        "p50_ms": 0.2840465000133463,
+        "p95_ms": 0.29627154999616323,
+        "fps": 3518.325738415441
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 22.643044261260233,
+       "p50_ms": 22.712302499996895,
+       "p95_ms": 22.86417535003409,
+       "fps": 44.16367289052605
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "hailort": "HailoRT-CLI version 4.23.0",
+      "hailo_platform": "4.23.0",
+      "numpy": "2.2.4"
+     },
+     "host": {
+      "platform": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "python": "3.13.5",
+      "hailort_cli": "HailoRT-CLI version 4.23.0",
+      "hailort_python": "4.23.0",
+      "fw_identify": "Executing on device: 0001:01:00.0\nIdentifying board\nControl Protocol Version: 2\nFirmware Version: 4.23.0 (release,app,extended context switch buffer)\nLogger Version: 0\nBoard Name: Hailo-8\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\nDevice Architecture: HAILO8L",
+      "pcie_lnksta": "",
+      "pcie_gen": "unknown (run: sudo lspci -vv | grep LnkSta)",
+      "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "kernel": "6.18.50+rpt-rpi-2712",
+      "pi_model": "Raspberry Pi 5 Model B Rev 1.1",
+      "throttled_at_start": "throttled=0x0"
+     }
+    },
+    "test": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 1.0,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mAP50": 0.23703621434114389,
+      "mAP50_95": 0.17417312938127094,
+      "precision": 0.28055046533320405,
+      "recall": 0.2783639172877787,
+      "best_conf": 0.14914914914914915,
+      "per_class": {
+       "0": {
+        "AP50": 0.405916062600793,
+        "AP50_95": 0.32767492377643526,
+        "n_gt": 171,
+        "tp": 0,
+        "fp": 0,
+        "fn": 171,
+        "precision": null,
+        "recall": 0.0
+       },
+       "1": {
+        "AP50": 0.37900406181469887,
+        "AP50_95": 0.26895484583967966,
+        "n_gt": 290,
+        "tp": 0,
+        "fp": 0,
+        "fn": 290,
+        "precision": null,
+        "recall": 0.0
+       },
+       "2": {
+        "AP50": 0.1496045043776551,
+        "AP50_95": 0.0871871999951947,
+        "n_gt": 316,
+        "tp": 0,
+        "fp": 0,
+        "fn": 316,
+        "precision": null,
+        "recall": 0.0
+       },
+       "3": {
+        "AP50": 0.013620228571428571,
+        "AP50_95": 0.012875547913774205,
+        "n_gt": 18,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": null,
+        "recall": 0.0
+       }
+      },
+      "n_images": 225,
+      "n_gt": 795,
+      "station": {
+       "wrong_bin": 0,
+       "fall_through": 795,
+       "tp": 0,
+       "refused_fp_ignored": 0,
+       "cost": 795.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 1.0,
+       "ask_rate_image": 1.0,
+       "n_images_asked": 225,
+       "n_images": 225,
+       "n_gt": 795,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      }
+     }
+    }
+   }
+  },
+  "yolov8m_pre_s0": {
+   "pytorch_fp32_x86": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.789776354692561,
+       "recall": 0.050898493384375854,
+       "f1": 0.09200167456499352
+      },
+      "mAP50": 0.24432771215460877,
+      "mAP50_95": 0.18111918132178956,
+      "precision": 0.3854164758855863,
+      "recall": 0.295365945249567,
+      "best_conf": 0.2072072072072072,
+      "per_class": {
+       "0": {
+        "AP50": 0.4046808800533428,
+        "AP50_95": 0.3138445130363449,
+        "n_gt": 143,
+        "tp": 10,
+        "fp": 2,
+        "fn": 133,
+        "precision": 0.8333333333333334,
+        "recall": 0.06993006993006994,
+        "recall_ci95": [
+         0.03543653705062363,
+         0.10667175572519084
+        ]
+       },
+       "1": {
+        "AP50": 0.43385424626215874,
+        "AP50_95": 0.32303752065320707,
+        "n_gt": 263,
+        "tp": 29,
+        "fp": 4,
+        "fn": 234,
+        "precision": 0.8787878787878788,
+        "recall": 0.11026615969581749,
+        "recall_ci95": [
+         0.07791694915254238,
+         0.1529902349952366
+        ]
+       },
+       "2": {
+        "AP50": 0.12652135673785803,
+        "AP50_95": 0.07534032603253074,
+        "n_gt": 214,
+        "tp": 3,
+        "fp": 4,
+        "fn": 211,
+        "precision": 0.42857142857142855,
+        "recall": 0.014018691588785047,
+        "recall_ci95": [
+         0.0,
+         0.03287098280289472
+        ]
+       },
+       "3": {
+        "AP50": 0.012254365565075477,
+        "AP50_95": 0.012254365565075477,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 10,
+       "fall_through": 601,
+       "tp": 42,
+       "refused_fp_ignored": 0,
+       "cost": 651.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9203675344563553,
+       "ask_rate_image": 0.8942731277533039,
+       "n_images_asked": 203,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.2237717060199576,
+       0.30343293850057446
+      ],
+      "ask_rate_item_ci95": [
+       0.8964792793457024,
+       0.9404464122416631
+      ],
+      "ask_rate_image_ci95": [
+       0.8545154185022026,
+       0.9295154185022027
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 27.427101738016063,
+      "p50_ms": 27.375878999919223,
+      "p95_ms": 28.373391799686942,
+      "fps": 36.46028696549892
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 2.9281644144272856,
+        "p50_ms": 2.807850499266351,
+        "p95_ms": 3.6478159506259544,
+        "fps": 341.5108779660476
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 21.351976734254382,
+        "p50_ms": 21.169905000533618,
+        "p95_ms": 23.311645349713217,
+        "fps": 46.834071264030925
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 1.156967373840867,
+        "p50_ms": 1.0885230003623292,
+        "p95_ms": 1.8259342001329055,
+        "fps": 864.3286082305232
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 25.437108522522532,
+       "p50_ms": 25.348915000904526,
+       "p95_ms": 27.442933799466118,
+       "fps": 39.31264432490744
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.14",
+      "numpy": "2.4.6"
+     },
+     "host": {
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "accelerator": "Tesla T4"
+     }
+    }
+   },
+   "onnx_fp32_pi5cpu": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.7898364120069227,
+       "recall": 0.050962546907868056,
+       "f1": 0.09210393779614648
+      },
+      "mAP50": 0.24404053480175522,
+      "mAP50_95": 0.180860763799949,
+      "precision": 0.38460170381908465,
+      "recall": 0.295365945249567,
+      "best_conf": 0.2072072072072072,
+      "per_class": {
+       "0": {
+        "AP50": 0.4035623080885553,
+        "AP50_95": 0.3134356936333015,
+        "n_gt": 143,
+        "tp": 10,
+        "fp": 2,
+        "fn": 133,
+        "precision": 0.8333333333333334,
+        "recall": 0.06993006993006994,
+        "recall_ci95": [
+         0.03543653705062363,
+         0.10667175572519084
+        ]
+       },
+       "1": {
+        "AP50": 0.43364626077573354,
+        "AP50_95": 0.32246800723096375,
+        "n_gt": 263,
+        "tp": 29,
+        "fp": 4,
+        "fn": 234,
+        "precision": 0.8787878787878788,
+        "recall": 0.11026615969581749,
+        "recall_ci95": [
+         0.07791694915254238,
+         0.1529902349952366
+        ]
+       },
+       "2": {
+        "AP50": 0.1267034893382768,
+        "AP50_95": 0.07528927333107555,
+        "n_gt": 214,
+        "tp": 3,
+        "fp": 4,
+        "fn": 211,
+        "precision": 0.42857142857142855,
+        "recall": 0.014018691588785047,
+        "recall_ci95": [
+         0.0,
+         0.03287098280289472
+        ]
+       },
+       "3": {
+        "AP50": 0.012250081004455243,
+        "AP50_95": 0.012250081004455241,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 10,
+       "fall_through": 601,
+       "tp": 42,
+       "refused_fp_ignored": 0,
+       "cost": 651.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9203675344563553,
+       "ask_rate_image": 0.8942731277533039,
+       "n_images_asked": 203,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.22393271642101703,
+       0.3026181939438478
+      ],
+      "ask_rate_item_ci95": [
+       0.8964792793457024,
+       0.9404464122416631
+      ],
+      "ask_rate_image_ci95": [
+       0.8545154185022026,
+       0.9295154185022027
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 1072.9552451420086,
+      "p50_ms": 1072.7812369999583,
+      "p95_ms": 1075.9352267000509,
+      "fps": 0.9320053231741714
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 3.616096774768627,
+        "p50_ms": 3.6736220000648245,
+        "p95_ms": 3.824886899951707,
+        "fps": 276.5412715106288
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 1069.7074298558587,
+        "p50_ms": 1069.556446999968,
+        "p95_ms": 1076.0851260498953,
+        "fps": 0.934835051238962
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.5084315225225886,
+        "p50_ms": 0.44432050003706536,
+        "p95_ms": 0.7472047001215287,
+        "fps": 1966.8332030997783
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 1073.8319581531498,
+       "p50_ms": 1073.7515475000237,
+       "p95_ms": 1080.1600907500529,
+       "fps": 0.9312444022618482
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "onnxruntime": "1.24.1",
+      "numpy": "2.2.4"
+     },
+     "host": {
+      "platform": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "python": "3.13.5",
+      "cpu_model": "Model\t\t: Raspberry Pi 5 Model B Rev 1.1"
+     }
+    },
+    "test": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.8330624568048791,
+       "recall": 0.06413400248571084,
+       "f1": 0.11242516183432175
+      },
+      "mAP50": 0.26765096700611574,
+      "mAP50_95": 0.20577861828834143,
+      "precision": 0.3279641744831041,
+      "recall": 0.30082689980409233,
+      "best_conf": 0.1841841841841842,
+      "per_class": {
+       "0": {
+        "AP50": 0.4434049348501504,
+        "AP50_95": 0.35853196338343535,
+        "n_gt": 171,
+        "tp": 22,
+        "fp": 7,
+        "fn": 149,
+        "precision": 0.7586206896551724,
+        "recall": 0.1286549707602339
+       },
+       "1": {
+        "AP50": 0.40870304454027523,
+        "AP50_95": 0.31703689904164556,
+        "n_gt": 290,
+        "tp": 31,
+        "fp": 6,
+        "fn": 259,
+        "precision": 0.8378378378378378,
+        "recall": 0.10689655172413794
+       },
+       "2": {
+        "AP50": 0.18404067293678328,
+        "AP50_95": 0.11501244374664651,
+        "n_gt": 316,
+        "tp": 6,
+        "fp": 2,
+        "fn": 310,
+        "precision": 0.75,
+        "recall": 0.0189873417721519
+       },
+       "3": {
+        "AP50": 0.03445521569725392,
+        "AP50_95": 0.03253316698163832,
+        "n_gt": 18,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": null,
+        "recall": 0.0
+       }
+      },
+      "n_images": 225,
+      "n_gt": 795,
+      "station": {
+       "wrong_bin": 15,
+       "fall_through": 722,
+       "tp": 59,
+       "refused_fp_ignored": 0,
+       "cost": 797.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9081761006289308,
+       "ask_rate_image": 0.9111111111111111,
+       "n_images_asked": 205,
+       "n_images": 225,
+       "n_gt": 795,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      }
+     }
+    }
+   },
+   "hailo_int8_pi5": {
+    "val": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.7580116534968172,
+       "recall": 0.05375030655857657,
+       "f1": 0.0958091810384365
+      },
+      "mAP50": 0.24464630038377352,
+      "mAP50_95": 0.18064957123638217,
+      "precision": 0.3033464396235129,
+      "recall": 0.2943807748557233,
+      "best_conf": 0.17417417417417416,
+      "per_class": {
+       "0": {
+        "AP50": 0.40895842056530546,
+        "AP50_95": 0.32106517733982054,
+        "n_gt": 143,
+        "tp": 11,
+        "fp": 2,
+        "fn": 132,
+        "precision": 0.8461538461538461,
+        "recall": 0.07692307692307693,
+        "recall_ci95": [
+         0.03288405673274094,
+         0.13536397812713602
+        ]
+       },
+       "1": {
+        "AP50": 0.4283456945615474,
+        "AP50_95": 0.31268809625807875,
+        "n_gt": 263,
+        "tp": 31,
+        "fp": 10,
+        "fn": 232,
+        "precision": 0.7560975609756098,
+        "recall": 0.11787072243346007,
+        "recall_ci95": [
+         0.07826434413435725,
+         0.16274856319705364
+        ]
+       },
+       "2": {
+        "AP50": 0.13717843428973206,
+        "AP50_95": 0.08474235922912025,
+        "n_gt": 214,
+        "tp": 4,
+        "fp": 5,
+        "fn": 210,
+        "precision": 0.4444444444444444,
+        "recall": 0.018691588785046728,
+        "recall_ci95": [
+         0.0,
+         0.046121351766513066
+        ]
+       },
+       "3": {
+        "AP50": 0.004102652118509079,
+        "AP50_95": 0.0041026521185090785,
+        "n_gt": 33,
+        "tp": 0,
+        "fp": 0,
+        "fn": 33,
+        "precision": null,
+        "recall": 0.0,
+        "recall_ci95": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "n_images": 227,
+      "n_gt": 653,
+      "station": {
+       "wrong_bin": 17,
+       "fall_through": 590,
+       "tp": 46,
+       "refused_fp_ignored": 0,
+       "cost": 675.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9035222052067381,
+       "ask_rate_image": 0.8810572687224669,
+       "n_images_asked": 200,
+       "n_images": 227,
+       "n_gt": 653,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      },
+      "mAP50_ci95": [
+       0.22370670300784629,
+       0.2785452697660063
+      ],
+      "ask_rate_item_ci95": [
+       0.877735230432322,
+       0.927458914681759
+      ],
+      "ask_rate_image_ci95": [
+       0.8414096916299559,
+       0.920704845814978
+      ]
+     },
+     "latency": {
+      "n": 500,
+      "mean_ms": 32.55157044600082,
+      "p50_ms": 32.55254600000512,
+      "p95_ms": 32.583721799997534,
+      "fps": 30.72048402883913
+     },
+     "e2e": {
+      "stages": {
+       "preprocess": {
+        "n": 222,
+        "mean_ms": 4.9171981666653855,
+        "p50_ms": 5.089271500025916,
+        "p95_ms": 5.5739178000436596,
+        "fps": 203.36784609967293
+       },
+       "inference": {
+        "n": 222,
+        "mean_ms": 32.14723161711969,
+        "p50_ms": 32.25001499998825,
+        "p95_ms": 32.398045900040984,
+        "fps": 31.106877628226624
+       },
+       "postprocess": {
+        "n": 222,
+        "mean_ms": 0.3466443918920799,
+        "p50_ms": 0.3196104999858562,
+        "p95_ms": 0.4786672999756547,
+        "fps": 2884.8007450567034
+       }
+      },
+      "total": {
+       "n": 222,
+       "mean_ms": 37.41107417567716,
+       "p50_ms": 37.725581500012595,
+       "p95_ms": 38.31985309997208,
+       "fps": 26.730053120210883
+      },
+      "includes": [
+       "inference",
+       "postprocess",
+       "preprocess"
+      ]
+     },
+     "versions": {
+      "hailort": "HailoRT-CLI version 4.23.0",
+      "hailo_platform": "4.23.0",
+      "numpy": "2.2.4"
+     },
+     "host": {
+      "platform": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "python": "3.13.5",
+      "hailort_cli": "HailoRT-CLI version 4.23.0",
+      "hailort_python": "4.23.0",
+      "fw_identify": "Executing on device: 0001:01:00.0\nIdentifying board\nControl Protocol Version: 2\nFirmware Version: 4.23.0 (release,app,extended context switch buffer)\nLogger Version: 0\nBoard Name: Hailo-8\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\nDevice Architecture: HAILO8L",
+      "pcie_lnksta": "",
+      "pcie_gen": "unknown (run: sudo lspci -vv | grep LnkSta)",
+      "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+      "kernel": "6.18.50+rpt-rpi-2712",
+      "pi_model": "Raspberry Pi 5 Model B Rev 1.1",
+      "throttled_at_start": "throttled=0x0"
+     }
+    },
+    "test": {
+     "metrics": {
+      "at_conf": {
+       "conf": 0.912,
+       "precision": 0.8304561659650816,
+       "recall": 0.06873432188322247,
+       "f1": 0.11915930899440738
+      },
+      "mAP50": 0.2815750612184116,
+      "mAP50_95": 0.21993647009451922,
+      "precision": 0.6213356438101987,
+      "recall": 0.2880147909056797,
+      "best_conf": 0.2172172172172172,
+      "per_class": {
+       "0": {
+        "AP50": 0.4591114830198096,
+        "AP50_95": 0.38144235043136404,
+        "n_gt": 171,
+        "tp": 26,
+        "fp": 5,
+        "fn": 145,
+        "precision": 0.8387096774193549,
+        "recall": 0.15204678362573099
+       },
+       "1": {
+        "AP50": 0.4225953846312144,
+        "AP50_95": 0.33092283328990685,
+        "n_gt": 290,
+        "tp": 30,
+        "fp": 10,
+        "fn": 260,
+        "precision": 0.75,
+        "recall": 0.10344827586206896
+       },
+       "2": {
+        "AP50": 0.20393843115931298,
+        "AP50_95": 0.12981369550366928,
+        "n_gt": 316,
+        "tp": 6,
+        "fp": 2,
+        "fn": 310,
+        "precision": 0.75,
+        "recall": 0.0189873417721519
+       },
+       "3": {
+        "AP50": 0.04065494606330944,
+        "AP50_95": 0.0375670011531367,
+        "n_gt": 18,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": null,
+        "recall": 0.0
+       }
+      },
+      "n_images": 225,
+      "n_gt": 795,
+      "station": {
+       "wrong_bin": 17,
+       "fall_through": 718,
+       "tp": 62,
+       "refused_fp_ignored": 0,
+       "cost": 803.0,
+       "cost_weights": {
+        "wrong_bin": 5,
+        "fall_through": 1
+       },
+       "ask_rate_item": 0.9031446540880503,
+       "ask_rate_image": 0.9155555555555556,
+       "n_images_asked": 206,
+       "n_images": 225,
+       "n_gt": 795,
+       "conf": 0.912,
+       "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin."
+      }
+     }
+    }
+   }
+  }
+ }
+}

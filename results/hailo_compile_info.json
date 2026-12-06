@@ -1,0 +1,91 @@
+{
+  "yolov8n_pre_s0": {
+    "status": "ok",
+    "command": "hailomz compile yolov8n --ckpt /workspace/trashbin/repo-v14/models/onnx/yolov8n_pre_s0.onnx --hw-arch hailo8l --calib-path /workspace/trashbin/repo-v14/hailo/work/calib --classes 4",
+    "hw_arch": "hailo8l",
+    "versions": {
+      "hailomz": "Hailo Model Zoo v2.19.1",
+      "dfc": "[info] No GPU chosen and no suitable GPU found, falling back to CPU.\n[warning] Cannot use graphviz, so no visualizations will be created\n[info] Current Time: 16:03:30, 11/29/26\n[info] CPU: Architecture: , Model: Intel(R) Xeon(R) Processor, Number Of Cores: 8, Utilization: 2.0%\n[info] Memory: Total: 15GB, Available: 12GB\n[info] System info: OS: Linux, Kernel: 6.12.113+\n[info] Hailo DFC Version: 3.34.0\n[info] HailoRT Version: Not Installed\n[info] PCIe: No Hailo PCIe device was found\n[info] Running `hailo --version`\nHailo Dataflow Compiler v3.34.0",
+      "pip_hailo": "hailo-dataflow-compiler      3.34.0\nhailo_model_zoo              2.19.1     /workspace/hailo-dfc/hailo_model_zoo",
+      "pip_other": "numpy                        1.26.4\nonnx                         1.16.0\nonnx-tf                      1.10.0\nonnxruntime                  1.18.0\nonnxsim                      0.6.3\ntensorflow                   2.18.0\ntensorflow-addons            0.23.0\ntensorflow-io-gcs-filesystem 0.37.1\ntensorflow-probability       0.20.1"
+    },
+    "calibration": {
+      "images_in_folder": 1024,
+      "split": "train"
+    },
+    "model_script": "Model Zoo yolov8n.alls, unchanged",
+    "model_script_text": "normalization1 = normalization([0.0, 0.0, 0.0], [255.0, 255.0, 255.0])\nchange_output_activation(conv42, sigmoid)\nchange_output_activation(conv53, sigmoid)\nchange_output_activation(conv63, sigmoid)\nnms_postprocess(\"../../postprocess_config/yolov8n_nms_config.json\", meta_arch=yolov8, engine=cpu)\n\nallocator_param(width_splitter_defuse=disabled)\n",
+    "optimization_level_in_script": "not set (DFC default: 2 with GPU and >=1024 calibration images, otherwise lower)",
+    "compression_level_in_script": "not set (default)",
+    "post_quantization": [],
+    "layers_16bit": false,
+    "log_optimization_lines": [
+      "[warning] Reducing optimization level to 0 (the accuracy won't be optimized and compression won't be used) because there's no available GPU"
+    ],
+    "log_warnings": [
+      "[warning] Cannot use graphviz, so no visualizations will be created",
+      "[warning] Reducing optimization level to 0 (the accuracy won't be optimized and compression won't be used) because there's no available GPU",
+      "[warning] Running model optimization with zero level of optimization is not recommended for production use and might lead to suboptimal accuracy results"
+    ]
+  },
+  "yolov8s_pre_s0": {
+    "status": "ok",
+    "command": "hailomz compile yolov8s --ckpt /workspace/trashbin/repo-v14/models/onnx/yolov8s_pre_s0.onnx --hw-arch hailo8l --calib-path /workspace/trashbin/repo-v14/hailo/work/calib --classes 4",
+    "hw_arch": "hailo8l",
+    "versions": {
+      "hailomz": "Hailo Model Zoo v2.19.1",
+      "dfc": "[info] No GPU chosen and no suitable GPU found, falling back to CPU.\n[warning] Cannot use graphviz, so no visualizations will be created\n[info] Current Time: 16:08:52, 11/29/26\n[info] CPU: Architecture: , Model: Intel(R) Xeon(R) Processor, Number Of Cores: 8, Utilization: 2.4%\n[info] Memory: Total: 15GB, Available: 12GB\n[info] System info: OS: Linux, Kernel: 6.12.113+\n[info] Hailo DFC Version: 3.34.0\n[info] HailoRT Version: Not Installed\n[info] PCIe: No Hailo PCIe device was found\n[info] Running `hailo --version`\nHailo Dataflow Compiler v3.34.0",
+      "pip_hailo": "hailo-dataflow-compiler      3.34.0\nhailo_model_zoo              2.19.1     /workspace/hailo-dfc/hailo_model_zoo",
+      "pip_other": "numpy                        1.26.4\nonnx                         1.16.0\nonnx-tf                      1.10.0\nonnxruntime                  1.18.0\nonnxsim                      0.6.3\ntensorflow                   2.18.0\ntensorflow-addons            0.23.0\ntensorflow-io-gcs-filesystem 0.37.1\ntensorflow-probability       0.20.1"
+    },
+    "calibration": {
+      "images_in_folder": 1024,
+      "split": "train"
+    },
+    "model_script": "Model Zoo yolov8s.alls, unchanged",
+    "model_script_text": "normalization1 = normalization([0.0, 0.0, 0.0], [255.0, 255.0, 255.0])\nchange_output_activation(conv42, sigmoid)\nchange_output_activation(conv53, sigmoid)\nchange_output_activation(conv63, sigmoid)\nnms_postprocess(\"../../postprocess_config/yolov8s_nms_config.json\", meta_arch=yolov8, engine=cpu)\n",
+    "optimization_level_in_script": "not set (DFC default: 2 with GPU and >=1024 calibration images, otherwise lower)",
+    "compression_level_in_script": "not set (default)",
+    "post_quantization": [],
+    "layers_16bit": false,
+    "log_optimization_lines": [
+      "[warning] Reducing optimization level to 0 (the accuracy won't be optimized and compression won't be used) because there's no available GPU"
+    ],
+    "log_warnings": [
+      "[warning] Cannot use graphviz, so no visualizations will be created",
+      "[warning] Reducing optimization level to 0 (the accuracy won't be optimized and compression won't be used) because there's no available GPU",
+      "[warning] Running model optimization with zero level of optimization is not recommended for production use and might lead to suboptimal accuracy results"
+    ]
+  },
+  "yolov8m_pre_s0": {
+    "status": "ok",
+    "command": "hailomz compile yolov8m --ckpt /workspace/trashbin/repo-v14/models/onnx/yolov8m_pre_s0.onnx --hw-arch hailo8l --calib-path /workspace/trashbin/repo-v14/hailo/work/calib --classes 4",
+    "hw_arch": "hailo8l",
+    "versions": {
+      "hailomz": "Hailo Model Zoo v2.19.1",
+      "dfc": "[info] No GPU chosen and no suitable GPU found, falling back to CPU.\n[warning] Cannot use graphviz, so no visualizations will be created\n[info] Current Time: 16:20:37, 11/29/26\n[info] CPU: Architecture: , Model: Intel(R) Xeon(R) Processor, Number Of Cores: 8, Utilization: 3.1%\n[info] Memory: Total: 15GB, Available: 12GB\n[info] System info: OS: Linux, Kernel: 6.12.113+\n[info] Hailo DFC Version: 3.34.0\n[info] HailoRT Version: Not Installed\n[info] PCIe: No Hailo PCIe device was found\n[info] Running `hailo --version`\nHailo Dataflow Compiler v3.34.0",
+      "pip_hailo": "hailo-dataflow-compiler      3.34.0\nhailo_model_zoo              2.19.1     /workspace/hailo-dfc/hailo_model_zoo",
+      "pip_other": "numpy                        1.26.4\nonnx                         1.16.0\nonnx-tf                      1.10.0\nonnxruntime                  1.18.0\nonnxsim                      0.6.3\ntensorflow                   2.18.0\ntensorflow-addons            0.23.0\ntensorflow-io-gcs-filesystem 0.37.1\ntensorflow-probability       0.20.1"
+    },
+    "calibration": {
+      "images_in_folder": 1024,
+      "split": "train"
+    },
+    "model_script": "Model Zoo yolov8m.alls, unchanged",
+    "model_script_text": "normalization1 = normalization([0.0, 0.0, 0.0], [255.0, 255.0, 255.0])\nmodel_optimization_config(calibration, batch_size=2)\nchange_output_activation(conv58, sigmoid)\nchange_output_activation(conv71, sigmoid)\nchange_output_activation(conv83, sigmoid)\npost_quantization_optimization(finetune, policy=enabled, learning_rate=0.000025)\nnms_postprocess(\"../../postprocess_config/yolov8m_nms_config.json\", meta_arch=yolov8, engine=cpu)\n\nresources_param(max_control_utilization=0.9, max_compute_utilization=0.9, max_compute_16bit_utilization=0.9, max_memory_utilization=0.85, max_input_aligner_utilization=0.9, max_apu_utilization=0.9)\nperformance_param(optimize_for_batch=8)\nallocator_param(enable_partial_row_buffers=disabled, splitter_timeout=1200)\n",
+    "optimization_level_in_script": "not set (DFC default: 2 with GPU and >=1024 calibration images, otherwise lower)",
+    "compression_level_in_script": "not set (default)",
+    "post_quantization": [
+      "finetune"
+    ],
+    "layers_16bit": false,
+    "log_optimization_lines": [
+      "[warning] Reducing optimization level to 0 (the accuracy won't be optimized and compression won't be used) because there's no available GPU"
+    ],
+    "log_warnings": [
+      "[warning] Cannot use graphviz, so no visualizations will be created",
+      "[warning] Reducing optimization level to 0 (the accuracy won't be optimized and compression won't be used) because there's no available GPU",
+      "[warning] Running model optimization with zero level of optimization is not recommended for production use and might lead to suboptimal accuracy results"
+    ]
+  }
+}

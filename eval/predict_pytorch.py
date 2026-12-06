@@ -12,7 +12,7 @@ import argparse
 
 import numpy as np
 
-from .common import (RUNTIMES, add_split_args, best_pt, collapse_coco_scores, decode_fp32, guard_split, host_info, load_cfg,
+from .common import (RUNTIMES, add_split_args, best_pt, collapse_coco_scores, decode_fp32, guard_split, host_info, load_cfg, run_spec,
                      run_benchmark_passes, run_file, settings_block, split_images, to_nchw_float, write_run)
 
 RT = "pytorch_fp32_x86"
@@ -23,7 +23,7 @@ def run(cfg, tag, split, device, latency):
     import ultralytics
     from ultralytics import YOLO
 
-    spec = cfg["runs"][tag]
+    spec = run_spec(cfg, tag)
     if spec["kind"] == "trivial":
         return
     zero_shot = spec["kind"] == "coco_zeroshot"
