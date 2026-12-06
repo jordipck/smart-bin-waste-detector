@@ -203,6 +203,8 @@ Predictions go to `results/repro/` (gitignored), so the Pi 5 run files are never
 
 ### Extra seeds and learning-rate sweep (validation only), and the report figures
 
+**Status (6 Dec 2026).** Only YOLOv8s seeds 1 and 2 finished (validation only, Colab Tesla T4, resumed from checkpoints after preemptions). YOLOv8m seeds 1 and 2 and the YOLOv8n learning-rate sweep were not completed because free Colab GPU sessions kept being preempted, so no results from them exist and the report does not use any. `python -m tools.ingest_extra_runs --src extra_outputs --no-report` ingests what exists.
+
 `notebooks/extra_runs_colab.ipynb` trains seeds 1 and 2 of YOLOv8s and YOLOv8m, then a YOLOv8n learning-rate sweep
 (lr0 0.003 and 0.03, pretrained and random init, `sweep_runs` in `configs/benchmark.yaml`), and saves each run to Drive.
 It never reads the test split or re-runs `eval.select_operating_point`; runs marked `post_selection` cannot change

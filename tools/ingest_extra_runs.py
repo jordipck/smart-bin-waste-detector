@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from eval.common import load_cfg, repo_path, run_spec, split_images
-from eval.metrics import evaluate
+from eval.metrics import evaluate, load_labels_dir
 
 RT = "pytorch_fp32_x86"
 CONF = 0.912
@@ -95,7 +95,11 @@ def score_all(cfg, bootstrap):
             f = res / "runs" / f"{t}__{RT}__val.json"
             if f.exists():
                 r = json.loads(f.read_text())
-                m = evaluate(r["predictions"], r["sizes"], images, cfg["nc"], bootstrap=bootstrap, seed=0, conf_fixed=CONF)
+                # same scoring path as eval.lecture14_summary --labels-dir data/taco4/labels, so every seed of an arm is scored alike
+                stems = sorted(r["sizes"])
+                gts = load_labels_dir(repo_path(cfg["dataset"]["root"]) / "labels", stems, r["sizes"])
+                m = evaluate(r["predictions"], r["sizes"], [Path(f"{x}.jpg") for x in stems], cfg["nc"],
+                             bootstrap=bootstrap, seed=0, conf_fixed=CONF, gts=gts)
             elif t in old and RT in old[t] and "metrics" in old[t][RT]:
                 m = old[t][RT]["metrics"]                    # same evaluator and settings, computed earlier
             else:

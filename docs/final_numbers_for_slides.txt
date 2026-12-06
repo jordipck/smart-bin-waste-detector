@@ -1,0 +1,60 @@
+FINAL HEADLINE NUMBERS FOR THE SLIDE DECK (written Sun 6 Dec 2026, after the last training run)
+Source: results/lecture14_summary.json, results/extra_runs_summary.json, results/taco_test_final.md, results/operating_point.json,
+and the final report docs/final_report_v3/2102666_Final_Report_6630261121.pdf. All values are copied from those files.
+
+STATUS OF THE EXTRA RUNS (say this plainly if asked)
+- Done: YOLOv8s seeds 1 and 2 (validation only). YOLOv8s now has three seeds (0, 1, 2), like YOLOv8n.
+- Not done: YOLOv8m seeds 1 and 2, and the learning-rate sweep (0.003 / 0.01 / 0.03, pretrained and from scratch, YOLOv8n).
+  Free Colab GPU sessions kept being preempted. YOLOv8m stays single-seed (seed 0, the deployed model). No sweep results exist.
+- YOLOv8s seeds 1 and 2 were resumed from saved checkpoints after Colab preemptions, at least once each (last resume at epoch 58 for seed 1, epoch 10 for seed 2), on a Tesla T4.
+- The deployed model (yolov8m_pre_s0, conf 0.912) was chosen on validation before these runs and did not change. The test split was read once.
+
+DATA
+- TACO, 1,500 images, 4,784 boxes, 4 bin classes (Recycle, Waste-to-Energy, General, Refused). Grouped split 1,048 train / 227 val / 225 test images.
+- Boxes: train 3,336, val 653, test 795. Refused: 165 boxes on 39 images in total (18 test boxes on 13 images).
+
+VALIDATION mAP@0.5 (227 images, 653 boxes)
+- Trivial baseline 0.0000. COCO zero-shot YOLOv8n 0.0929 [0.0735, 0.1202].
+- YOLOv8n random init, 3 seeds: 0.1215 +/- 0.0015 (seeds 0.1223, 0.1225, 0.1198).
+- YOLOv8n pretrained, 3 seeds: 0.2182 +/- 0.0075 (seeds 0.2207, 0.2098, 0.2240).
+- YOLOv8s pretrained, 3 seeds: 0.2355 +/- 0.0046 (seeds 0.2302, 0.2376, 0.2387).   [NEW]
+- YOLOv8m pretrained, seed 0 only (selected): 0.2443, 95% CI [0.2225, 0.3137].
+- (+/- is the sample standard deviation over seeds, n-1.)
+- Transfer gap, YOLOv8n pretrained minus random init: 0.0966 between 3-seed means (0.0984 for seed 0). Far above 2 x SE (0.0088). Intervals do not overlap.
+- Size gaps: s minus n 0.0174 between 3-seed means (2 x SE 0.0101, but the 95% CIs overlap, so it does not meet the report's rule).
+  m (seed 0) minus s (3-seed mean) 0.0088. m minus n 0.0262. m has one seed, so no spread is available for it.
+- Model-size effect is small. Transfer learning is the only effect that clearly survives the bootstrap rule.
+
+LOCKED TEST mAP@0.5 (225 images, 795 boxes, read once, Raspberry Pi 5, seed 0 models)
+- YOLOv8m ONNX FP32 (Pi 5 CPU): 0.2677 [0.2385, 0.3167]    mAP@0.5:0.95 0.2058
+- YOLOv8m Hailo-8L INT8:        0.2816 [0.2500, 0.3305]    mAP@0.5:0.95 0.2199
+- INT8 minus FP32: +0.0139, intervals overlap (no measurable quantisation loss). Validation gap is +0.0010.
+- YOLOv8s: FP32 0.2234, INT8 0.2370.   YOLOv8n: FP32 0.2095, INT8 0.2212.   (one seed each, deployed files)
+
+LATENCY (Pi 5, batch 1, 640x640, 500 timed runs; mean ms / p95 ms / FPS / end to end ms)
+- YOLOv8m: ONNX FP32 1072.96 / 1075.94 / 0.9 / 1073.83.  Hailo INT8 32.55 / 32.58 / 30.7 / 37.41.  Speedup 33.0x.
+- YOLOv8s: ONNX FP32 448.44 ms.  Hailo INT8 18.72 ms (53.4 FPS).  Speedup 24.0x.
+- YOLOv8n: ONNX FP32 161.15 ms.  Hailo INT8 9.60 ms (104.2 FPS).  Speedup 16.8x.
+- Real-time target 100 ms: only Hailo INT8 meets it. Hailo benchmark tool for YOLOv8m: 31.07 FPS, 30.41 ms hardware latency.
+- Latency comes from the Pi 5 and Hailo-8L. The Colab GPU type does not affect it (Colab T4 is only a training machine and a reference bar in Figure 2).
+- Model size: YOLOv8m ONNX 103.63 MB, Hailo .hef 45.36 MB.
+
+OPERATING POINT (5 x wrong bin + 1 x fall-through, chosen on validation only, frozen)
+- conf 0.912 for yolov8m_pre_s0 (conf 0.207 is the max mean F1 point, comparison only). The weight of 5 is a judgement, not a measurement.
+- Validation at 0.912: 10 wrong bins, 601 fall-throughs, cost 651. At 0.207: 336 wrong bins, 328 fall-throughs, cost 2,008.
+
+UNSURE (ASK) RATES at conf 0.912, item / image
+- Validation, YOLOv8m PyTorch FP32: 92.0% / 89.4%.  Validation, Hailo INT8: 90.4% / 88.1%.
+- Test, YOLOv8m ONNX FP32: 90.8% [87.9%, 93.2%] / 91.1% [87.1%, 94.2%], 15 wrong bins, cost 797.
+- Test, YOLOv8m Hailo INT8: 90.3% [87.5%, 92.9%] / 91.6% [87.6%, 95.1%], 17 wrong bins, cost 803.
+- At conf 0.207 on test: 372 wrong bins (ONNX), 343 (Hailo), ask rate about 53% item. The 5-to-1 rule cuts wrong bins from 372 to 15 (ONNX) and 343 to 17 (Hailo).
+- Hailo YOLOv8n and YOLOv8s ask on 100% of items at 0.912 (no detection above the threshold, because INT8 shifts the score scale).
+  The threshold has to be chosen again for each compiled file.
+- Conclusion: roughly nine items in ten go to the manual picker. The detector is a safe assistant, not an autonomous sorter.
+
+WEAK CLASSES
+- Per-class val AP@0.5, YOLOv8m seed 0: Recycle 0.4046, Waste-to-Energy 0.4339, General 0.1265, Refused 0.0123.
+- Refused recall is 0.000 on validation and test (114 training boxes on 19 images, mostly broken glass).
+
+AI-TOOL DECLARATION (report Section 6)
+- Grok Bot, an AI assistant, helped write and debug the code and draft and edit the report. The author reviewed and verified all outputs and results.
