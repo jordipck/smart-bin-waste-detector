@@ -28,11 +28,25 @@ runs:
   yolov8n_scratch_s2: {kind: train, arch: yolov8n, init: random, seed: 2, experiment: "cmp1 random init"}
   yolov8s_pre_s0:     {kind: train, arch: yolov8s, init: coco,   seed: 0, deploy: true, experiment: "cmp3 size s"}
   yolov8m_pre_s0:     {kind: train, arch: yolov8m, init: coco,   seed: 0, deploy: true, experiment: "cmp3 size m"}
-  # If time allows (cmp3 with 3 seeds), uncomment; until then the s and m rows are single-seed:
-  # yolov8s_pre_s1:   {kind: train, arch: yolov8s, init: coco, seed: 1, experiment: "cmp3 size s"}
-  # yolov8s_pre_s2:   {kind: train, arch: yolov8s, init: coco, seed: 2, experiment: "cmp3 size s"}
-  # yolov8m_pre_s1:   {kind: train, arch: yolov8m, init: coco, seed: 1, experiment: "cmp3 size m"}
-  # yolov8m_pre_s2:   {kind: train, arch: yolov8m, init: coco, seed: 2, experiment: "cmp3 size m"}
+  # Extra seeds for cmp3 (Dec 2026), trained after the deployed model and operating point were frozen on seed 0.
+  # post_selection: eval.select_operating_point ignores these, so the frozen choice cannot move.
+  yolov8s_pre_s1:     {kind: train, arch: yolov8s, init: coco,   seed: 1, post_selection: true, experiment: "cmp3 size s"}
+  yolov8s_pre_s2:     {kind: train, arch: yolov8s, init: coco,   seed: 2, post_selection: true, experiment: "cmp3 size s"}
+  yolov8m_pre_s1:     {kind: train, arch: yolov8m, init: coco,   seed: 1, post_selection: true, experiment: "cmp3 size m"}
+  yolov8m_pre_s2:     {kind: train, arch: yolov8m, init: coco,   seed: 2, post_selection: true, experiment: "cmp3 size m"}
+
+# Learning-rate sweep for cmp1 (val only). Kept out of `runs` so the seed means, charts and operating-point
+# selection never mix in a different learning rate. lr0 = 0.01 is the existing yolov8n_{pre,scratch}_s0..s2.
+# The *_s1/_s2 rows are trained only for the best scratch lr0 on val, and only if it is not 0.01.
+sweep_runs:
+  yolov8n_pre_lr003_s0:     {kind: train, arch: yolov8n, init: coco,   seed: 0, lr0: 0.003, experiment: "lr sweep"}
+  yolov8n_pre_lr03_s0:      {kind: train, arch: yolov8n, init: coco,   seed: 0, lr0: 0.03,  experiment: "lr sweep"}
+  yolov8n_scratch_lr003_s0: {kind: train, arch: yolov8n, init: random, seed: 0, lr0: 0.003, experiment: "lr sweep"}
+  yolov8n_scratch_lr03_s0:  {kind: train, arch: yolov8n, init: random, seed: 0, lr0: 0.03,  experiment: "lr sweep"}
+  yolov8n_scratch_lr003_s1: {kind: train, arch: yolov8n, init: random, seed: 1, lr0: 0.003, conditional: true, experiment: "lr sweep"}
+  yolov8n_scratch_lr003_s2: {kind: train, arch: yolov8n, init: random, seed: 2, lr0: 0.003, conditional: true, experiment: "lr sweep"}
+  yolov8n_scratch_lr03_s1:  {kind: train, arch: yolov8n, init: random, seed: 1, lr0: 0.03,  conditional: true, experiment: "lr sweep"}
+  yolov8n_scratch_lr03_s2:  {kind: train, arch: yolov8n, init: random, seed: 2, lr0: 0.03,  conditional: true, experiment: "lr sweep"}
 
 train:                             # one recipe for every trained run; only arch / init / seed differ
   imgsz: 640
@@ -74,10 +88,18 @@ eval:                              # identical for every row
   conf: 0.001                      # score threshold for mAP
   iou_nms: 0.7
   max_det: 300
-  bootstrap_rounds: 200            # image-level bootstrap for the mAP50 95% interval (0 = off)
+  bootstrap_rounds: 200            # collect_results default (mAP50 95% interval). Lecture 14 summary uses 1000 unless --bootstrap is set. 0 = off
+
+# 5-to-1 cost (wrong bin vs fall-through to the manual picker). Used by
+# eval.select_operating_point and eval.lecture14_summary; do not retune on test.
+lecture14:
+  wrong_bin_weight: 5
+  fall_through_weight: 1
+  bootstrap_rounds: 1000
+  iou_match: 0.5
 
 deploy:
-  conf: 0.25                       # placeholder until `python -m eval.select_operating_point` picks it on val
+  conf: 0.25                       # placeholder until `python -m eval.select_operating_point` picks it on val (5-to-1)
   realtime_target_ms: 100
 
 latency:

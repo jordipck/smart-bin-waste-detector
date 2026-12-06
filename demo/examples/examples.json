@@ -1,0 +1,32 @@
+[
+ {
+  "file": "batch_6_000021.JPG",
+  "title": "Confident and right",
+  "gt": "Recycle x1"
+ },
+ {
+  "file": "batch_1_000105.JPG",
+  "title": "Confident and right",
+  "gt": "Waste-to-Energy x1"
+ },
+ {
+  "file": "batch_4_000006.JPG",
+  "title": "Confident and right",
+  "gt": "General x1"
+ },
+ {
+  "file": "batch_4_000042.JPG",
+  "title": "Confident but wrong",
+  "gt": "Recycle x1"
+ },
+ {
+  "file": "batch_1_000031.jpg",
+  "title": "Right but below 0.912 (UNSURE)",
+  "gt": "Recycle x1"
+ },
+ {
+  "file": "batch_1_000055.jpg",
+  "title": "Refused item, model unsure",
+  "gt": "Refused x1"
+ }
+]

@@ -1,8 +1,44 @@
+# Heavy / local-only artifacts. Do not commit images, weights, or raw run dumps.
 data/
 runs/
+results/runs/
+results/runs_320_bak/
 models/
 hailo/work/
 pi_bundle.tar
+
+# Model binaries (ONNX YOLOv8m is >50 MB / ~99 MiB; HEF/HAR stay out of git).
+# Weights from the Colab progress runs are on the v0.1-progress GitHub release.
+*.pt
+*.onnx
+*.hef
+*.har
+
+# Environments and caches
+.venv/
+venv/
+venv-bench/
 __pycache__/
 .pytest_cache/
-*.pt
+*.pyc
+.DS_Store
+
+# Compiler / SDK logs (results/hailo_compile_info.json is tracked)
+acceleras.log
+hailo_sdk.client.log
+hailo_sdk.core.log
+*.log
+results/repro/
+colab_upload/
+
+# Extra-run checkpoints and Colab/keyring material (never commit)
+extra_outputs/_ckpt/
+colab-accounts/
+*keyring*
+*keyring_pass*
+
+# Large media and local backup-video artifacts (scripts are tracked)
+*.mp4
+demo/backup-video/raw/
+demo/backup-video/frames/
+demo/backup-video/venv-video/

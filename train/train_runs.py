@@ -16,7 +16,7 @@ import time
 
 import yaml
 
-from eval.common import load_cfg, repo_path, split_images
+from eval.common import load_cfg, repo_path, run_spec, split_images
 
 
 def data_yaml(cfg):
@@ -94,7 +94,7 @@ def main():
     extra = lighting_transforms(aug["albumentations"])
     tags = [r for r, v in cfg["runs"].items() if v["kind"] == "train"] if a.run == "all" else [a.run]
     for tag in tags:
-        spec = cfg["runs"][tag]
+        spec = run_spec(cfg, tag)
         if spec["kind"] != "train":
             raise SystemExit(f"{tag} is not a trained run")
         run_dir = repo_path(t["project"]) / tag
@@ -106,7 +106,7 @@ def main():
         kw = dict(
             data=str(data), imgsz=t["imgsz"], epochs=t["epochs"], patience=t["patience"], batch=t["batch"],
             seed=spec["seed"], deterministic=t["deterministic"], workers=t["workers"],
-            optimizer=t["optimizer"], lr0=t["lr0"], lrf=t["lrf"], momentum=t["momentum"], weight_decay=t["weight_decay"],
+            optimizer=t["optimizer"], lr0=spec.get("lr0", t["lr0"]), lrf=t["lrf"], momentum=t["momentum"], weight_decay=t["weight_decay"],
             cos_lr=t["cos_lr"], warmup_epochs=t["warmup_epochs"], pretrained=pretrained, amp=True,
             cache=t.get("cache", False),     # review fix F4: decoded 640 px images cached as .npy -> ~1.7x faster data loading (measured on the box)
             hsv_h=aug["hsv_h"], hsv_s=aug["hsv_s"], hsv_v=aug["hsv_v"],
@@ -123,7 +123,7 @@ def main():
             m.train(resume=True, **({"augmentations": extra} if extra is not None else {}))
         else:
             src = f"{spec['arch']}.pt" if pretrained else f"{spec['arch']}.yaml"
-            print(f"=== {tag}: {src} ({'COCO-pretrained' if pretrained else 'random init'}), seed {spec['seed']} ===")
+            print(f"=== {tag}: {src} ({'COCO-pretrained' if pretrained else 'random init'}), seed {spec['seed']}, lr0 {kw['lr0']} ===")
             m = YOLO(src)
             m.add_callback("on_fit_epoch_end", timing_callback(tag, spec["arch"], t["epochs"], t["timing_check"]))
             m.train(**kw)

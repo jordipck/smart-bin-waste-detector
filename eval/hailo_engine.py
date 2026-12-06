@@ -32,6 +32,7 @@ class HailoEngine:
         self.shape = tuple(out.shape)
         self._ctx = self.model.configure()
         self.configured = self._ctx.__enter__()
+        self.configured.activate()
 
     def infer(self, rgb_uint8: np.ndarray):
         b = self.configured.create_bindings(output_buffers={self.out_name: np.empty(self.shape, dtype=np.float32)})
@@ -48,6 +49,7 @@ class HailoEngine:
         return d[d[:, 4] >= conf]
 
     def close(self):
+        self.configured.deactivate()
         self._ctx.__exit__(None, None, None)
         self.vdevice.release()
 

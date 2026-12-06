@@ -1,0 +1,9 @@
+# Minimal set to reproduce the validation mAP@0.5 of the deployed models on any CPU (Colab, laptop):
+#   python -m eval.reproduce_val --run all --fetch-weights
+# Training and PyTorch evaluation: requirements-colab.txt (Colab GPU) or requirements-x86.txt (local PC).
+# Raspberry Pi 5 + Hailo-8L: requirements-pi.txt.
+numpy
+opencv-python-headless
+PyYAML
+Pillow
+onnxruntime==1.24.1

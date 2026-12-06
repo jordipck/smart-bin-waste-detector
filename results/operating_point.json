@@ -1,0 +1,39 @@
+{
+ "run": "yolov8m_pre_s0",
+ "conf": 0.912,
+ "conf_5to1": 0.912,
+ "conf_f1": 0.207,
+ "chosen_on": "val",
+ "rule": "best fine-tuned run by val mAP50; conf = argmin (5*wrong_bin + 1*fall_through) on val (5-to-1 cost). conf_f1 = argmax mean F1 on val, kept for comparison.",
+ "rule_f1": "conf_f1 = argmax mean F1 on val",
+ "tie_break": "lowest cost, then fewer wrong_bin, then higher confidence",
+ "refused_rule": "Unmatched Refused detections do not open a lid, so they are not counted as wrong_bin. A non-Refused ground-truth box matched to a Refused detection is counted as fall_through (the station does not open a lid and the user is asked or stopped), not as wrong_bin. A Refused ground-truth box matched to a lid-opening class (Recycle, Waste-to-Energy, General) is counted as wrong_bin.",
+ "cost_weights": {
+  "wrong_bin": 5,
+  "fall_through": 1
+ },
+ "iou_match": 0.5,
+ "val_mAP50": 0.24432275543650336,
+ "cost_5to1": 651.0,
+ "wrong_bin": 10,
+ "fall_through": 601,
+ "ask_rate_item": 0.9203675344563553,
+ "ask_rate_image": 0.8942731277533039,
+ "n_images": 227,
+ "n_gt": 653,
+ "at_f1": {
+  "conf": 0.207,
+  "cost": 2008.0,
+  "wrong_bin": 336,
+  "fall_through": 328,
+  "ask_rate_item": 0.5022970903522205,
+  "ask_rate_image": 0.5286343612334802
+ },
+ "candidates": {
+  "yolov8n_pre_s0": 0.2206763551548783,
+  "yolov8n_pre_s1": 0.20977406044467536,
+  "yolov8n_pre_s2": 0.22404026690683304,
+  "yolov8s_pre_s0": 0.230235471012584,
+  "yolov8m_pre_s0": 0.24432275543650336
+ }
+}

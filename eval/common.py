@@ -106,6 +106,15 @@ def run_file(cfg: dict, run: str, runtime: str, split: str = "val") -> Path:
     return d / f"{run}__{runtime}__{split}.json"
 
 
+def run_spec(cfg: dict, run: str) -> dict:
+    """Spec of a run from `runs` or, for the learning-rate sweep, from `sweep_runs`."""
+    if run in cfg["runs"]:
+        return cfg["runs"][run]
+    if run in cfg.get("sweep_runs", {}):
+        return cfg["sweep_runs"][run]
+    raise SystemExit(f"unknown run {run!r} (not in runs or sweep_runs of configs/benchmark.yaml)")
+
+
 def best_pt(cfg: dict, run: str) -> Path:
     return repo_path(cfg["train"]["project"]) / run / "weights" / "best.pt"
 
